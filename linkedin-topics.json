@@ -1,0 +1,972 @@
+{
+ "base": "ae4c8dc009657d2c24355d7cb3ba2b48d24343b1f42d6e78676e13732151970e",
+ "g": [
+  [
+   "Dos reportes de ventas y dos totales distintos",
+   "Una sucursal cuenta facturas emitidas y otra cuenta únicamente las cobradas.",
+   "Especifica qué operación suma al total.",
+   "Usa la misma hora de cierre para ambas tiendas.",
+   "Sigue una factura desde el origen hasta el reporte.",
+   "2027-07-16"
+  ],
+  [
+   "¿En qué etapa quedó el expediente?",
+   "Un solicitante visita la oficina solo para averiguar quién está revisando su trámite.",
+   "Entrega un identificador al recibir el expediente.",
+   "Define qué avance puede consultar el solicitante.",
+   "Indica si hace falta otra acción del interesado.",
+   "2027-07-17"
+  ],
+  [
+   "¿Qué sucede si falla una fila del archivo?",
+   "Un archivo trae cien registros y uno carece del código de producto.",
+   "Comprueba los campos antes de guardar el lote.",
+   "Indica qué registro falta corregir y por qué.",
+   "Verifica cuántas filas quedaron procesadas.",
+   "2027-12-27"
+  ],
+  [
+   "¿Cómo empieza un proyecto en GCODE?",
+   "Antes de escribir código, revisamos una tarea con la persona que la realiza.",
+   "Muéstranos cómo empieza y termina la tarea.",
+   "Identifica dónde se detiene la operación.",
+   "Acuerda qué resultado se probará primero.",
+   "2027-07-28"
+  ],
+  [
+   "¿Se puede reservar un cuarto en mantenimiento?",
+   "La habitación está vacía, pero el equipo técnico aún trabaja en ella.",
+   "Anota el motivo y la duración prevista.",
+   "Verifica que terminó el trabajo pendiente.",
+   "Confirma el estado antes de ofrecer la habitación.",
+   "2027-07-23"
+  ],
+  [
+   "¿Por qué la fila avanza sin llamar tu número?",
+   "Algunas personas esperan caja y otras vinieron a retirar documentos.",
+   "Pregunta el motivo de la visita al llegar.",
+   "Dirige cada turno al área correspondiente.",
+   "Muestra el número y el módulo de atención.",
+   "2027-07-24"
+  ],
+  [
+   "¿Dónde se va el tiempo de una solicitud?",
+   "La tarea toma cinco minutos, pero el documento pasa dos días esperando una firma.",
+   "Registra cuándo llega la solicitud.",
+   "Separa el tiempo en cola del tiempo de trabajo.",
+   "Prueba un aviso al responsable y mide la diferencia.",
+   "2027-06-21"
+  ],
+  [
+   "¿Por qué dos cotizaciones de software difieren tanto?",
+   "Una propuesta incluye migración y entrenamiento. La otra solo contempla desarrollo.",
+   "Compara los módulos y las tareas de instalación.",
+   "Identifica quién prepara los datos iniciales.",
+   "Aclara la cobertura después de la entrega.",
+   "2027-12-29"
+  ],
+  [
+   "¿Qué lote se usó en esta producción?",
+   "Aparece una diferencia en el producto terminado y hay que rastrear los materiales usados.",
+   "Relaciona cada entrada con su referencia.",
+   "Vincula la cantidad usada a la orden de trabajo.",
+   "Conserva la relación con los insumos originales.",
+   "2027-07-30"
+  ],
+  [
+   "¿Se liberó el cupo del cliente que canceló?",
+   "La cita se canceló por teléfono, pero en el portal aún figura como ocupada.",
+   "Identifica la reserva y confirma la solicitud.",
+   "Determina si el turno se puede volver a ofrecer.",
+   "Comprueba que el horario refleja la decisión.",
+   "2027-07-31"
+  ],
+  [
+   "¿Se pueden conectar tus dos sistemas?",
+   "Antes de prometer una integración, hay que comprobar qué permite cada aplicación.",
+   "Elige un dato que hoy escribes dos veces.",
+   "Revisa la documentación con tu proveedor.",
+   "Envía un registro de prueba y verifica su destino.",
+   "2027-12-06"
+  ],
+  [
+   "¿Quién decide si una función está lista?",
+   "El desarrollador terminó la pantalla. El usuario todavía no ha comprobado el resultado.",
+   "Escribe qué debe poder hacer el usuario.",
+   "Completa un caso de principio a fin.",
+   "Registra pendientes y confirma lo aceptado.",
+   "2027-06-23"
+  ],
+  [
+   "¿Qué recibe el próximo turno del hotel?",
+   "Una habitación quedó pendiente de revisión y el nuevo turno empieza a recibir huéspedes.",
+   "Confirma qué habitaciones siguen pendientes.",
+   "Identifica quién debe revisar cada una.",
+   "Comunica cuándo se puede asignar la habitación.",
+   "2027-08-06"
+  ],
+  [
+   "¿Qué pedir en una demo de software?",
+   "Ver una lista de funciones sirve de poco si tu equipo no puede probar una tarea concreta.",
+   "Lleva un ejemplo sin datos personales.",
+   "Pide ver qué ocurre cuando algo sale mal.",
+   "Comprueba si obtienes el documento que usas.",
+   "2027-08-07"
+  ],
+  [
+   "¿Por qué tu sistema invierte el día y el mes?",
+   "Dos aplicaciones interpretan la misma fecha de forma distinta al importar un archivo.",
+   "Elige el 5 de abril para la prueba.",
+   "Define el orden de año, mes y día.",
+   "Comprueba que el destino conserva el 5 de abril.",
+   "2027-12-13"
+  ],
+  [
+   "¿Qué ocurre si el usuario toca enviar dos veces?",
+   "En una pantalla lenta, una segunda pulsación puede iniciar la misma operación otra vez.",
+   "Muestra que la solicitud está en curso.",
+   "Evita aceptar otra orden mientras se procesa.",
+   "Confirma el resultado o explica cómo reintentar.",
+   "2027-12-15"
+  ],
+  [
+   "¿Tu catálogo tiene dos códigos para el mismo artículo?",
+   "Un cambio de sistema puede arrastrar errores que ya existen en tu archivo de productos.",
+   "Compara referencias de una familia de artículos.",
+   "Elige el que conservará el historial correcto.",
+   "Verifica precios y cantidades antes de migrar.",
+   "2027-08-13"
+  ],
+  [
+   "¿El equipo puede operar sin el instructor?",
+   "Una capacitación se pone a prueba cuando la primera persona intenta trabajar por su cuenta.",
+   "Elige una operación frecuente de cada puesto.",
+   "Deja que el usuario complete los pasos.",
+   "Observa qué dudas persisten al repetir la tarea.",
+   "2027-08-14"
+  ],
+  [
+   "¿Cuándo pedir más mercancía?",
+   "Un artículo se vende todos los días y el proveedor tarda una semana en entregar.",
+   "Calcula cuántas unidades salen por día.",
+   "Revisa cuánto tarda el proveedor en reponer.",
+   "Incluye la demanda prevista y una reserva prudente.",
+   "2027-12-20"
+  ],
+  [
+   "¿Conviene activar todas las sucursales el lunes?",
+   "Una prueba en una sola tienda puede revelar ajustes antes de extender el sistema.",
+   "Elige una tienda con operaciones representativas.",
+   "Acompaña al equipo durante una jornada.",
+   "Resuelve incidencias antes de pasar a otra tienda.",
+   "2027-12-08"
+  ],
+  [
+   "¿Qué tasa se usó en esta operación?",
+   "La tasa cambió durante el turno y el encargado revisa una transacción de la mañana.",
+   "Ubica el movimiento por fecha y hora.",
+   "Consulta el valor usado en ese momento.",
+   "Contrasta el cálculo con el comprobante.",
+   "2027-08-20"
+  ],
+  [
+   "Un error intermitente también se puede documentar",
+   "Una pantalla se cierra de vez en cuando y soporte no consigue repetir el problema.",
+   "Describe el último paso que funcionó.",
+   "Anota hora, dispositivo y versión de la aplicación.",
+   "Repite la operación después del ajuste.",
+   "2027-08-21"
+  ],
+  [
+   "¿El mismo cliente aparece con tres nombres?",
+   "Compras y ventas escribieron el nombre de la empresa de maneras diferentes.",
+   "Define qué área mantiene la ficha oficial.",
+   "Relaciona las fichas con una clave estable.",
+   "Revisa las coincidencias antes de unir registros.",
+   "2027-07-19"
+  ],
+  [
+   "¿Tu formulario se puede llenar desde un celular?",
+   "El comprador intenta pedir precio desde la calle y abandona al buscar un dato innecesario.",
+   "Pide solo los datos para iniciar la conversación.",
+   "Completa el formulario con una mano.",
+   "Explica por qué medio llegará la respuesta.",
+   "2027-12-22"
+  ],
+  [
+   "¿El cliente aceptó la última versión del precio?",
+   "Ventas actualizó la cotización después de que el comprador descargara el primer documento.",
+   "Numera cada cambio de la propuesta.",
+   "Indica cuál documento reemplaza al anterior.",
+   "Guarda la versión que confirmó el comprador.",
+   "2027-08-27"
+  ],
+  [
+   "¿Qué consulta lleva más tiempo esperando?",
+   "Tres personas escribieron por vías distintas y el equipo empezó por el mensaje más reciente.",
+   "Reúne las consultas con su hora de llegada.",
+   "Combina antigüedad e impacto al priorizar.",
+   "Detecta los casos que siguen sin respuesta.",
+   "2027-08-28"
+  ],
+  [
+   "Importación | Fila con error",
+   "Una fila trae el código equivocado. ¿Puedes localizarla sin abrir todos los registros?",
+   "Comprueba los campos antes de guardar el lote.",
+   "Indica qué registro falta corregir y por qué.",
+   "Verifica cuántas filas quedaron procesadas.",
+   "2027-08-30"
+  ],
+  [
+   "Propuestas | Trabajo del cliente",
+   "El presupuesto deja fuera el traslado de datos. ¿Quién asume esa parte del proyecto?",
+   "Compara los módulos y las tareas de instalación.",
+   "Identifica quién prepara los datos iniciales.",
+   "Aclara la cobertura después de la entrega.",
+   "2027-09-01"
+  ],
+  [
+   "Habitaciones | Revisión de mantenimiento",
+   "El técnico pide otro día para terminar. ¿Quién comprueba que el cuarto siga bloqueado?",
+   "Anota el motivo y la duración prevista.",
+   "Verifica que terminó el trabajo pendiente.",
+   "Confirma el estado antes de ofrecer la habitación.",
+   "2027-10-01"
+  ],
+  [
+   "Turnos | Fila asignada",
+   "Una persona requiere dos servicios. ¿Qué turno debe tomar cuando termina el primero?",
+   "Pregunta el motivo de la visita al llegar.",
+   "Dirige cada turno al área correspondiente.",
+   "Muestra el número y el módulo de atención.",
+   "2027-09-04"
+  ],
+  [
+   "Análisis de procesos | Espera de aprobación",
+   "Antes de automatizar una tarea, mide cuánto tiempo pasa detenida entre dos personas.",
+   "Registra cuándo llega la solicitud.",
+   "Separa el tiempo en cola del tiempo de trabajo.",
+   "Prueba un aviso al responsable y mide la diferencia.",
+   "2027-08-02"
+  ],
+  [
+   "Recepción de software | Prueba con el equipo",
+   "La función trabaja en la oficina. Falta probar si el personal de campo puede usarla.",
+   "Escribe qué debe poder hacer el usuario.",
+   "Completa un caso de principio a fin.",
+   "Registra pendientes y confirma lo aceptado.",
+   "2027-08-04"
+  ],
+  [
+   "G-Hotel | Responsable de piso",
+   "Un huésped llega antes de tiempo. ¿Quién confirma que ya puede subir a la habitación?",
+   "Confirma qué habitaciones siguen pendientes.",
+   "Identifica quién debe revisar cada una.",
+   "Comunica cuándo se puede asignar la habitación.",
+   "2027-09-10"
+  ],
+  [
+   "Capacidad | Revisión de la regla",
+   "Un usuario cancela a última hora. ¿Todavía conviene volver a publicar ese espacio?",
+   "Identifica la reserva y confirma la solicitud.",
+   "Determina si el turno se puede volver a ofrecer.",
+   "Comprueba que el horario refleja la decisión.",
+   "2027-09-11"
+  ],
+  [
+   "Viabilidad técnica | Acceso disponible",
+   "Un proveedor solo entrega archivos. ¿Qué intercambio se puede probar sin conexión directa?",
+   "Elige un dato que hoy escribes dos veces.",
+   "Revisa la documentación con tu proveedor.",
+   "Envía un registro de prueba y verifica su destino.",
+   "2027-08-09"
+  ],
+  [
+   "Definición de alcance | Punto de espera",
+   "Una tarea cruza tres departamentos. ¿Cuál de ellos debe validar la primera entrega?",
+   "Muéstranos cómo empieza y termina la tarea.",
+   "Identifica dónde se detiene la operación.",
+   "Acuerda qué resultado se probará primero.",
+   "2027-09-08"
+  ],
+  [
+   "Migración de datos | Código principal",
+   "Una referencia aparece con y sin guion. ¿Cómo evitar que termine como dos productos?",
+   "Compara referencias de una familia de artículos.",
+   "Elige el que conservará el historial correcto.",
+   "Verifica precios y cantidades antes de migrar.",
+   "2027-09-17"
+  ],
+  [
+   "Demostración | Excepción frecuente",
+   "Pide que el equipo muestre qué pasa si alguien corrige un dato después de guardar.",
+   "Lleva un ejemplo sin datos personales.",
+   "Pide ver qué ocurre cuando algo sale mal.",
+   "Comprueba si obtienes el documento que usas.",
+   "2027-09-18"
+  ],
+  [
+   "Reposición | Plazo de entrega",
+   "Tu proveedor tarda dos días más esta semana. ¿Cuándo cambiarías el próximo pedido?",
+   "Calcula cuántas unidades salen por día.",
+   "Revisa cuánto tarda el proveedor en reponer.",
+   "Incluye la demanda prevista y una reserva prudente.",
+   "2027-08-23"
+  ],
+  [
+   "Pruebas de software | Espera visible",
+   "Simula una conexión lenta y comprueba qué recibe el usuario cuando vuelve a pulsar.",
+   "Muestra que la solicitud está en curso.",
+   "Evita aceptar otra orden mientras se procesa.",
+   "Confirma el resultado o explica cómo reintentar.",
+   "2027-08-11"
+  ],
+  [
+   "Cambio | Tasa aplicada",
+   "Al revisar el cierre aparece una diferencia. ¿Qué valor se usó al registrar el movimiento?",
+   "Ubica el movimiento por fecha y hora.",
+   "Consulta el valor usado en ese momento.",
+   "Contrasta el cálculo con el comprobante.",
+   "2027-09-24"
+  ],
+  [
+   "Capacitación | Práctica guiada",
+   "La persona que recibió el entrenamiento está de vacaciones. Prueba el proceso con su relevo.",
+   "Elige una operación frecuente de cada puesto.",
+   "Deja que el usuario complete los pasos.",
+   "Observa qué dudas persisten al repetir la tarea.",
+   "2027-09-25"
+  ],
+  [
+   "Intercambio de datos | Formato acordado",
+   "Prueba con una fecha cuyo mes y día se puedan invertir. ¿Qué aparece al importar?",
+   "Elige el 5 de abril para la prueba.",
+   "Define el orden de año, mes y día.",
+   "Comprueba que el destino conserva el 5 de abril.",
+   "2027-08-16"
+  ],
+  [
+   "Puesta en marcha | Turno de prueba",
+   "La tienda piloto cierra más temprano que las demás. Incluye una prueba del turno extendido.",
+   "Elige una tienda con operaciones representativas.",
+   "Acompaña al equipo durante una jornada.",
+   "Resuelve incidencias antes de pasar a otra tienda.",
+   "2027-08-18"
+  ],
+  [
+   "Indicadores | Periodo de corte",
+   "Una factura se cobró al día siguiente. ¿En qué fecha aparece en cada indicador?",
+   "Especifica qué operación suma al total.",
+   "Usa la misma hora de cierre para ambas tiendas.",
+   "Sigue una factura desde el origen hasta el reporte.",
+   "2027-09-03"
+  ],
+  [
+   "Servicios digitales | Etapa pública",
+   "Un solicitante pierde su referencia. ¿Cómo consulta el avance sin exponer datos de otros?",
+   "Entrega un identificador al recibir el expediente.",
+   "Define qué avance puede consultar el solicitante.",
+   "Indica si hace falta otra acción del interesado.",
+   "2027-10-02"
+  ],
+  [
+   "Datos de clientes | Identificador común",
+   "Un cliente actualizó su razón social. ¿Cómo conservas la relación con compras anteriores?",
+   "Define qué área mantiene la ficha oficial.",
+   "Relaciona las fichas con una clave estable.",
+   "Revisa las coincidencias antes de unir registros.",
+   "2027-09-06"
+  ],
+  [
+   "Experiencia móvil | Prueba en pantalla pequeña",
+   "Intenta pedir una cotización desde el teléfono sin buscar documentos en otro dispositivo.",
+   "Pide solo los datos para iniciar la conversación.",
+   "Completa el formulario con una mano.",
+   "Explica por qué medio llegará la respuesta.",
+   "2027-08-25"
+  ],
+  [
+   "Materia prima | Consumo de material",
+   "Dos lotes de materia prima entraron el mismo día. ¿Puedes identificar cuál se utilizó?",
+   "Relaciona cada entrada con su referencia.",
+   "Vincula la cantidad usada a la orden de trabajo.",
+   "Conserva la relación con los insumos originales.",
+   "2027-10-08"
+  ],
+  [
+   "Help Desk | Orden de atención",
+   "Dos casos llevan el mismo tiempo abiertos. ¿Cuál tiene mayor impacto en la operación?",
+   "Reúne las consultas con su hora de llegada.",
+   "Combina antigüedad e impacto al priorizar.",
+   "Detecta los casos que siguen sin respuesta.",
+   "2027-10-09"
+  ],
+  [
+   "Importación en tres pasos",
+   "¿Qué sucede si falla una fila del archivo?",
+   "Comprueba los campos antes de guardar el lote.",
+   "Indica qué registro falta corregir y por qué.",
+   "Verifica cuántas filas quedaron procesadas.",
+   "2027-10-04"
+  ],
+  [
+   "Propuestas en tres pasos",
+   "¿Por qué dos cotizaciones de software difieren tanto?",
+   "Compara los módulos y las tareas de instalación.",
+   "Identifica quién prepara los datos iniciales.",
+   "Aclara la cobertura después de la entrega.",
+   "2027-10-06"
+  ],
+  [
+   "Propuesta comercial | Envío actualizado",
+   "Un comprador envía la aprobación por chat. ¿A qué versión del documento corresponde?",
+   "Numera cada cambio de la propuesta.",
+   "Indica cuál documento reemplaza al anterior.",
+   "Guarda la versión que confirmó el comprador.",
+   "2027-10-15"
+  ],
+  [
+   "Soporte técnico | Contexto del fallo",
+   "El fallo ocurre solo al cerrar el turno. Captura el contexto antes de volver a abrir la app.",
+   "Describe el último paso que funcionó.",
+   "Anota hora, dispositivo y versión de la aplicación.",
+   "Repite la operación después del ajuste.",
+   "2027-10-16"
+  ],
+  [
+   "Análisis de procesos en tres pasos",
+   "¿Dónde se va el tiempo de una solicitud?",
+   "Registra cuándo llega la solicitud.",
+   "Separa el tiempo en cola del tiempo de trabajo.",
+   "Prueba un aviso al responsable y mide la diferencia.",
+   "2027-10-11"
+  ],
+  [
+   "Recepción de software en tres pasos",
+   "¿Quién decide si una función está lista?",
+   "Escribe qué debe poder hacer el usuario.",
+   "Completa un caso de principio a fin.",
+   "Registra pendientes y confirma lo aceptado.",
+   "2027-10-13"
+  ],
+  [
+   "Habitaciones en tres pasos",
+   "¿Se puede reservar un cuarto en mantenimiento?",
+   "Anota el motivo y la duración prevista.",
+   "Verifica que terminó el trabajo pendiente.",
+   "Confirma el estado antes de ofrecer la habitación.",
+   "2027-11-19"
+  ],
+  [
+   "Capacidad en tres pasos",
+   "¿Se liberó el cupo del cliente que canceló?",
+   "Identifica la reserva y confirma la solicitud.",
+   "Determina si el turno se puede volver a ofrecer.",
+   "Comprueba que el horario refleja la decisión.",
+   "2027-10-23"
+  ],
+  [
+   "Viabilidad técnica en tres pasos",
+   "¿Se pueden conectar tus dos sistemas?",
+   "Elige un dato que hoy escribes dos veces.",
+   "Revisa la documentación con tu proveedor.",
+   "Envía un registro de prueba y verifica su destino.",
+   "2027-09-13"
+  ],
+  [
+   "Pruebas de software en tres pasos",
+   "¿Qué ocurre si el usuario toca enviar dos veces?",
+   "Muestra que la solicitud está en curso.",
+   "Evita aceptar otra orden mientras se procesa.",
+   "Confirma el resultado o explica cómo reintentar.",
+   "2027-09-15"
+  ],
+  [
+   "G-Hotel en tres pasos",
+   "¿Qué recibe el próximo turno del hotel?",
+   "Confirma qué habitaciones siguen pendientes.",
+   "Identifica quién debe revisar cada una.",
+   "Comunica cuándo se puede asignar la habitación.",
+   "2027-10-22"
+  ],
+  [
+   "Demostración en tres pasos",
+   "¿Qué pedir en una demo de software?",
+   "Lleva un ejemplo sin datos personales.",
+   "Pide ver qué ocurre cuando algo sale mal.",
+   "Comprueba si obtienes el documento que usas.",
+   "2027-10-30"
+  ],
+  [
+   "Intercambio de datos en tres pasos",
+   "¿Por qué tu sistema invierte el día y el mes?",
+   "Elige el 5 de abril para la prueba.",
+   "Define el orden de año, mes y día.",
+   "Comprueba que el destino conserva el 5 de abril.",
+   "2027-09-20"
+  ],
+  [
+   "Puesta en marcha en tres pasos",
+   "¿Conviene activar todas las sucursales el lunes?",
+   "Elige una tienda con operaciones representativas.",
+   "Acompaña al equipo durante una jornada.",
+   "Resuelve incidencias antes de pasar a otra tienda.",
+   "2027-09-22"
+  ],
+  [
+   "Cambio en tres pasos",
+   "¿Qué tasa se usó en esta operación?",
+   "Ubica el movimiento por fecha y hora.",
+   "Consulta el valor usado en ese momento.",
+   "Contrasta el cálculo con el comprobante.",
+   "2027-11-05"
+  ],
+  [
+   "Servicios digitales en tres pasos",
+   "¿En qué etapa quedó el expediente?",
+   "Entrega un identificador al recibir el expediente.",
+   "Define qué avance puede consultar el solicitante.",
+   "Indica si hace falta otra acción del interesado.",
+   "2027-11-06"
+  ],
+  [
+   "Reposición en tres pasos",
+   "¿Cuándo pedir más mercancía?",
+   "Calcula cuántas unidades salen por día.",
+   "Revisa cuánto tarda el proveedor en reponer.",
+   "Incluye la demanda prevista y una reserva prudente.",
+   "2027-09-27"
+  ],
+  [
+   "Experiencia móvil en tres pasos",
+   "¿Tu formulario se puede llenar desde un celular?",
+   "Pide solo los datos para iniciar la conversación.",
+   "Completa el formulario con una mano.",
+   "Explica por qué medio llegará la respuesta.",
+   "2027-09-29"
+  ],
+  [
+   "Indicadores en tres pasos",
+   "Dos reportes de ventas y dos totales distintos",
+   "Especifica qué operación suma al total.",
+   "Usa la misma hora de cierre para ambas tiendas.",
+   "Sigue una factura desde el origen hasta el reporte.",
+   "2027-11-12"
+  ],
+  [
+   "Turnos en tres pasos",
+   "¿Por qué la fila avanza sin llamar tu número?",
+   "Pregunta el motivo de la visita al llegar.",
+   "Dirige cada turno al área correspondiente.",
+   "Muestra el número y el módulo de atención.",
+   "2027-11-13"
+  ],
+  [
+   "Datos de clientes en tres pasos",
+   "¿El mismo cliente aparece con tres nombres?",
+   "Define qué área mantiene la ficha oficial.",
+   "Relaciona las fichas con una clave estable.",
+   "Revisa las coincidencias antes de unir registros.",
+   "2027-10-18"
+  ],
+  [
+   "Definición de alcance en tres pasos",
+   "¿Cómo empieza un proyecto en GCODE?",
+   "Muéstranos cómo empieza y termina la tarea.",
+   "Identifica dónde se detiene la operación.",
+   "Acuerda qué resultado se probará primero.",
+   "2027-10-20"
+  ],
+  [
+   "Materia prima en tres pasos",
+   "¿Qué lote se usó en esta producción?",
+   "Relaciona cada entrada con su referencia.",
+   "Vincula la cantidad usada a la orden de trabajo.",
+   "Conserva la relación con los insumos originales.",
+   "2027-12-03"
+  ],
+  [
+   "Capacitación en tres pasos",
+   "¿El equipo puede operar sin el instructor?",
+   "Elige una operación frecuente de cada puesto.",
+   "Deja que el usuario complete los pasos.",
+   "Observa qué dudas persisten al repetir la tarea.",
+   "2027-11-20"
+  ],
+  [
+   "Operaciones | Validación inicial",
+   "Una fila trae el código equivocado. ¿Puedes localizarla sin abrir todos los registros?",
+   "Comprueba los campos antes de guardar el lote.",
+   "Indica qué registro falta corregir y por qué.",
+   "Verifica cuántas filas quedaron procesadas.",
+   "2027-11-15"
+  ],
+  [
+   "Proyectos | Condición de aceptación",
+   "La función trabaja en la oficina. Falta probar si el personal de campo puede usarla.",
+   "Escribe qué debe poder hacer el usuario.",
+   "Completa un caso de principio a fin.",
+   "Registra pendientes y confirma lo aceptado.",
+   "2027-11-24"
+  ],
+  [
+   "Propuesta comercial en tres pasos",
+   "¿El cliente aceptó la última versión del precio?",
+   "Numera cada cambio de la propuesta.",
+   "Indica cuál documento reemplaza al anterior.",
+   "Guarda la versión que confirmó el comprador.",
+   "2027-11-26"
+  ],
+  [
+   "Help Desk en tres pasos",
+   "¿Qué consulta lleva más tiempo esperando?",
+   "Reúne las consultas con su hora de llegada.",
+   "Combina antigüedad e impacto al priorizar.",
+   "Detecta los casos que siguen sin respuesta.",
+   "2027-11-27"
+  ],
+  [
+   "Operaciones | Inicio de la gestión",
+   "Antes de automatizar una tarea, mide cuánto tiempo pasa detenida entre dos personas.",
+   "Registra cuándo llega la solicitud.",
+   "Separa el tiempo en cola del tiempo de trabajo.",
+   "Prueba un aviso al responsable y mide la diferencia.",
+   "2027-11-22"
+  ],
+  [
+   "Calidad | Primer toque",
+   "Simula una conexión lenta y comprueba qué recibe el usuario cuando vuelve a pulsar.",
+   "Muestra que la solicitud está en curso.",
+   "Evita aceptar otra orden mientras se procesa.",
+   "Confirma el resultado o explica cómo reintentar.",
+   "2027-10-27"
+  ],
+  [
+   "Migración de datos en tres pasos",
+   "¿Tu catálogo tiene dos códigos para el mismo artículo?",
+   "Compara referencias de una familia de artículos.",
+   "Elige el que conservará el historial correcto.",
+   "Verifica precios y cantidades antes de migrar.",
+   "2027-10-29"
+  ],
+  [
+   "Soporte técnico en tres pasos",
+   "Un error intermitente también se puede documentar",
+   "Describe el último paso que funcionó.",
+   "Anota hora, dispositivo y versión de la aplicación.",
+   "Repite la operación después del ajuste.",
+   "2027-12-04"
+  ],
+  [
+   "Integraciones | Dato de origen",
+   "Un proveedor solo entrega archivos. ¿Qué intercambio se puede probar sin conexión directa?",
+   "Elige un dato que hoy escribes dos veces.",
+   "Revisa la documentación con tu proveedor.",
+   "Envía un registro de prueba y verifica su destino.",
+   "2027-10-25"
+  ],
+  [
+   "Equipo GCODE | Sucursal piloto",
+   "La tienda piloto cierra más temprano que las demás. Incluye una prueba del turno extendido.",
+   "Elige una tienda con operaciones representativas.",
+   "Acompaña al equipo durante una jornada.",
+   "Resuelve incidencias antes de pasar a otra tienda.",
+   "2027-11-03"
+  ],
+  [
+   "Casas de cambio | Hora de operación",
+   "Al revisar el cierre aparece una diferencia. ¿Qué valor se usó al registrar el movimiento?",
+   "Ubica el movimiento por fecha y hora.",
+   "Consulta el valor usado en ese momento.",
+   "Contrasta el cálculo con el comprobante.",
+   "2027-05-28"
+  ],
+  [
+   "Equipo GCODE | Caso de prueba",
+   "Pide que el equipo muestre qué pasa si alguien corrige un dato después de guardar.",
+   "Lleva un ejemplo sin datos personales.",
+   "Pide ver qué ocurre cuando algo sale mal.",
+   "Comprueba si obtienes el documento que usas.",
+   "2027-12-11"
+  ],
+  [
+   "Contabilidad | Fecha de muestra",
+   "Prueba con una fecha cuyo mes y día se puedan invertir. ¿Qué aparece al importar?",
+   "Elige el 5 de abril para la prueba.",
+   "Define el orden de año, mes y día.",
+   "Comprueba que el destino conserva el 5 de abril.",
+   "2027-11-01"
+  ],
+  [
+   "Equipo GCODE | Entregables incluidos",
+   "El presupuesto deja fuera el traslado de datos. ¿Quién asume esa parte del proyecto?",
+   "Compara los módulos y las tareas de instalación.",
+   "Identifica quién prepara los datos iniciales.",
+   "Aclara la cobertura después de la entrega.",
+   "2027-11-17"
+  ],
+  [
+   "Dirección | Definición del indicador",
+   "Una factura se cobró al día siguiente. ¿En qué fecha aparece en cada indicador?",
+   "Especifica qué operación suma al total.",
+   "Usa la misma hora de cierre para ambas tiendas.",
+   "Sigue una factura desde el origen hasta el reporte.",
+   "2027-12-17"
+  ],
+  [
+   "Instituciones | Referencia de consulta",
+   "Un solicitante pierde su referencia. ¿Cómo consulta el avance sin exponer datos de otros?",
+   "Entrega un identificador al recibir el expediente.",
+   "Define qué avance puede consultar el solicitante.",
+   "Indica si hace falta otra acción del interesado.",
+   "2027-12-18"
+  ],
+  [
+   "Abastecimiento | Consumo habitual",
+   "Tu proveedor tarda dos días más esta semana. ¿Cuándo cambiarías el próximo pedido?",
+   "Calcula cuántas unidades salen por día.",
+   "Revisa cuánto tarda el proveedor en reponer.",
+   "Incluye la demanda prevista y una reserva prudente.",
+   "2027-11-08"
+  ],
+  [
+   "Equipo GCODE | Trabajo actual",
+   "Una tarea cruza tres departamentos. ¿Cuál de ellos debe validar la primera entrega?",
+   "Muéstranos cómo empieza y termina la tarea.",
+   "Identifica dónde se detiene la operación.",
+   "Acuerda qué resultado se probará primero.",
+   "2027-12-01"
+  ],
+  [
+   "Hotelería | Bloqueo temporal",
+   "El técnico pide otro día para terminar. ¿Quién comprueba que el cuarto siga bloqueado?",
+   "Anota el motivo y la duración prevista.",
+   "Verifica que terminó el trabajo pendiente.",
+   "Confirma el estado antes de ofrecer la habitación.",
+   "2027-12-24"
+  ],
+  [
+   "Atención presencial | Tipo de servicio",
+   "Una persona requiere dos servicios. ¿Qué turno debe tomar cuando termina el primero?",
+   "Pregunta el motivo de la visita al llegar.",
+   "Dirige cada turno al área correspondiente.",
+   "Muestra el número y el módulo de atención.",
+   "2027-12-25"
+  ],
+  [
+   "Ventas | Registro principal",
+   "Un cliente actualizó su razón social. ¿Cómo conservas la relación con compras anteriores?",
+   "Define qué área mantiene la ficha oficial.",
+   "Relaciona las fichas con una clave estable.",
+   "Revisa las coincidencias antes de unir registros.",
+   "2027-11-29"
+  ],
+  [
+   "Ventas digitales | Campos imprescindibles",
+   "Intenta pedir una cotización desde el teléfono sin buscar documentos en otro dispositivo.",
+   "Pide solo los datos para iniciar la conversación.",
+   "Completa el formulario con una mano.",
+   "Explica por qué medio llegará la respuesta.",
+   "2027-11-10"
+  ],
+  [
+   "Manufactura | Lote recibido",
+   "Dos lotes de materia prima entraron el mismo día. ¿Puedes identificar cuál se utilizó?",
+   "Relaciona cada entrada con su referencia.",
+   "Vincula la cantidad usada a la orden de trabajo.",
+   "Conserva la relación con los insumos originales.",
+   "2027-06-18"
+  ],
+  [
+   "Servicios | Cancelación registrada",
+   "Un usuario cancela a última hora. ¿Todavía conviene volver a publicar ese espacio?",
+   "Identifica la reserva y confirma la solicitud.",
+   "Determina si el turno se puede volver a ofrecer.",
+   "Comprueba que el horario refleja la decisión.",
+   "2027-06-19"
+  ],
+  [
+   "Hotelería | Estado de habitación",
+   "Un huésped llega antes de tiempo. ¿Quién confirma que ya puede subir a la habitación?",
+   "Confirma qué habitaciones siguen pendientes.",
+   "Identifica quién debe revisar cada una.",
+   "Comunica cuándo se puede asignar la habitación.",
+   "2027-06-25"
+  ],
+  [
+   "Equipo GCODE | Tarea por función",
+   "La persona que recibió el entrenamiento está de vacaciones. Prueba el proceso con su relevo.",
+   "Elige una operación frecuente de cada puesto.",
+   "Deja que el usuario complete los pasos.",
+   "Observa qué dudas persisten al repetir la tarea.",
+   "2027-06-26"
+  ],
+  [
+   "Implementación | Muestra de datos",
+   "Una referencia aparece con y sin guion. ¿Cómo evitar que termine como dos productos?",
+   "Compara referencias de una familia de artículos.",
+   "Elige el que conservará el historial correcto.",
+   "Verifica precios y cantidades antes de migrar.",
+   "2027-12-10"
+  ],
+  [
+   "Atención | Registro de entrada",
+   "Dos casos llevan el mismo tiempo abiertos. ¿Cuál tiene mayor impacto en la operación?",
+   "Reúne las consultas con su hora de llegada.",
+   "Combina antigüedad e impacto al priorizar.",
+   "Detecta los casos que siguen sin respuesta.",
+   "2027-07-03"
+  ],
+  [
+   "Ventas | Versión identificada",
+   "Un comprador envía la aprobación por chat. ¿A qué versión del documento corresponde?",
+   "Numera cada cambio de la propuesta.",
+   "Indica cuál documento reemplaza al anterior.",
+   "Guarda la versión que confirmó el comprador.",
+   "2027-12-31"
+  ],
+  [
+   "Equipo GCODE | Acción anterior",
+   "El fallo ocurre solo al cerrar el turno. Captura el contexto antes de volver a abrir la app.",
+   "Describe el último paso que funcionó.",
+   "Anota hora, dispositivo y versión de la aplicación.",
+   "Repite la operación después del ajuste.",
+   "2027-07-10"
+  ]
+ ],
+ "c": [
+  [
+   "¿Vendiste más al mediodía o en la noche?",
+   "Una venta grande puede cambiar el total de la noche.",
+   "Compara dos turnos con la misma duración.",
+   "Ubica el pedido de mayor importe en cada turno.",
+   "Revisa el promedio por cuenta antes de atribuir el cambio al horario.",
+   "2027-12-26"
+  ],
+  [
+   "¿Llegó a cocina el cambio del cliente?",
+   "Un cliente pidió su plato sin cebolla.",
+   "Repite con el cliente qué plato va sin cebolla.",
+   "Antes de enviarlo, comprueba que la nota esté en ese plato.",
+   "Pide a cocina que confirme el cambio antes de preparar la orden.",
+   "2027-12-14"
+  ],
+  [
+   "¿La mesa vacía ya está lista?",
+   "Entra un grupo mientras el equipo prepara el salón.",
+   "Consulta qué mesa acaba de quedar libre.",
+   "Confirma con el camarero que ya retiraron el servicio anterior.",
+   "Antes de sentar al grupo, verifica que haya suficientes cubiertos.",
+   "2027-12-02"
+  ],
+  [
+   "¿Cuánto cobraste con tarjeta?",
+   "Al cerrar el turno, la caja y la terminal muestran cifras distintas.",
+   "Usa el mismo horario de cierre en la caja y la terminal.",
+   "Separa los cobros con tarjeta de los pagos en efectivo.",
+   "Revisa cada comprobante hasta encontrar el importe que falta.",
+   "2027-11-28"
+  ],
+  [
+   "¿Qué mesa espera atención?",
+   "Una familia acaba de llegar y otra ya pidió la cuenta.",
+   "Ubica a la familia que acaba de llegar.",
+   "Pregunta qué mesa ya pidió la cuenta y cuál espera el menú.",
+   "Acuerda quién lleva el menú y quién entrega la cuenta.",
+   "2027-12-07"
+  ],
+  [
+   "¿Qué grupo sigue sin pedir?",
+   "Dos familias entraron al mismo tiempo. Una aún espera al camarero.",
+   "Ubica las dos mesas recién ocupadas.",
+   "Confirma con el equipo cuál de los grupos aún no ha pedido.",
+   "Asigna un camarero para llevar el menú y tomar la orden pendiente.",
+   "2027-11-25"
+  ],
+  [
+   "¿Bajaron las ventas o cambió el horario?",
+   "Hoy miras el almuerzo y ayer contaste todo el día.",
+   "Toma el almuerzo de ambos días a la misma hora de corte.",
+   "Cuenta las órdenes cerradas y compara el total vendido.",
+   "Revisa si cambió la cantidad de pedidos o el valor por cuenta.",
+   "2027-12-12"
+  ],
+  [
+   "¿Cargaste el plato a la mesa correcta?",
+   "Dos mesas pidieron lo mismo. Una quiere pagar.",
+   "Dos mesas pidieron lo mismo. Confirma cuál pidió la cuenta.",
+   "Compara el detalle de los platos con lo que recibió el grupo.",
+   "Lee el total al cliente antes de registrar el cobro.",
+   "2027-11-30"
+  ],
+  [
+   "¿Qué comanda debe salir primero?",
+   "Dos mesas pidieron el mismo plato con pocos minutos de diferencia.",
+   "Lee el número de cada orden antes de retirar los platos.",
+   "Comprueba cuál llegó primero y si hay alguna indicación especial.",
+   "Confirma con cocina el orden de salida y la mesa de destino.",
+   "2027-12-30"
+  ],
+  [
+   "¿Por qué no cuadra la caja?",
+   "Faltan unos minutos para el relevo y hay un cobro sin identificar.",
+   "Separa el pago dudoso de los importes ya confirmados.",
+   "Compara la referencia del pago con el comprobante de la terminal.",
+   "Deja anotados el monto y el responsable de verificarlo en el relevo.",
+   "2027-12-19"
+  ],
+  [
+   "¿Qué cuenta sigue pendiente?",
+   "El cliente hizo un abono y falta verificar el saldo.",
+   "Busca el consumo pendiente del cliente correcto.",
+   "Contrasta la fecha y el importe del abono con su comprobante.",
+   "Resta el pago confirmado y acuerda cuándo revisar el saldo.",
+   "2027-12-05"
+  ],
+  [
+   "¿Qué guarnición pidió el cliente?",
+   "Cambió las papas por ensalada al tomar la orden.",
+   "Pregunta si el cliente pidió ensalada en lugar de papas.",
+   "Comprueba a qué plato se agregó la indicación.",
+   "Al retirar el plato, verifica la guarnición antes de servirlo.",
+   "2027-12-09"
+  ],
+  [
+   "¿Para llevar o para la mesa?",
+   "Dos pedidos iguales tienen destinos distintos.",
+   "Separa la orden de salón de la que se recoge en el local.",
+   "Verifica el número de cada comanda antes de empacar.",
+   "Lee la referencia con quien retira el pedido y confirma el contenido.",
+   "2027-12-23"
+  ],
+  [
+   "¿Salieron todos los platos de la mesa?",
+   "La mesa pidió tres platos. Cocina recibió dos.",
+   "Lee los tres platos de la orden con el camarero.",
+   "Compara la comanda con los platos que cocina recibió.",
+   "Antes de repetir el envío, confirma cuál falta para evitar duplicados.",
+   "2027-12-21"
+  ],
+  [
+   "¿La mesa cambió después de ordenar?",
+   "El grupo se movió a la terraza y ya pidió la cuenta.",
+   "Pregunta en qué mesa se sentó el grupo al llegar.",
+   "Revisa si los platos corresponden al pedido que hicieron antes de moverse.",
+   "Confirma el consumo con el cliente antes de cobrar en la nueva mesa.",
+   "2027-12-16"
+  ],
+  [
+   "¿Qué queda por servir al cambiar de turno?",
+   "El próximo camarero recibe una mesa que aún espera el postre.",
+   "Antes de salir, revisa las mesas que siguen abiertas.",
+   "En la mesa que espera el postre, confirma si cocina ya lo preparó.",
+   "Indica al camarero entrante qué falta llevar y a qué mesa.",
+   "2027-12-28"
+  ]
+ ],
+ "drafts": [
+  "¿Dónde se repite el trabajo?\n\nVentas registra un pedido. Facturación vuelve a escribir el nombre del cliente, los productos y los importes. Si cambia una cantidad, ¿quién se asegura de que se corrija en los dos sistemas?\n\nEn GCODE empezamos por seguir un pedido completo. Identificamos qué datos se repiten, qué sistema debe conservarlos y quién puede corregirlos. Con ese mapa diseñamos la integración.\n\n¿Qué dato tiene que escribir dos veces tu equipo?",
+  "Una comanda sin cebolla\n\nUna mesa pide dos hamburguesas. Solo una va sin cebolla.\n\nPara comprobar cómo funciona un sistema de restaurante, sigue esa indicación durante el turno. ¿La ve cocina junto al plato correcto? Si se añade una bebida, ¿aparece en la misma cuenta? ¿Puede caja cobrar sin pedirle al camarero que repita el pedido?\n\nEse es uno de los recorridos que puedes explorar en ComandPOS, el sistema de GCODE para restaurantes, bares y cafeterías.\n\nConoce el producto en comandpos.com.",
+  "¿Quién responde cuando el vendedor está de vacaciones?\n\nEl formulario funciona. El cliente recibe una confirmación. La consulta llega a la bandeja de una persona que vuelve en ocho días.\n\nAl conectar una web con ventas conviene definir tres cosas desde el principio.\n\n• Quién recibe cada solicitud.\n• Cuándo pasa a otra persona si no hay respuesta.\n• Cómo sabe el equipo qué consultas siguen pendientes.\n\n¿Qué ocurre hoy en tu empresa cuando falta la persona asignada?\n\nEn GCODE desarrollamos aplicaciones e integraciones a medida. Puedes contactarnos en gcoderd.com."
+ ]
+}

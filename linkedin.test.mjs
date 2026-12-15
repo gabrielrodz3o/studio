@@ -1,0 +1,83 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,existsSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {LinkedIn,calendar,page,utc,holidays,digest} from './linkedin.mjs'
+import {exportFiles,artwork} from './linkedin-export.mjs'
+import check from './deploy/linkedin-check.cjs'
+const admin={role:'admin',username:'qa'},now=new Date('2026-12-01')
+function make(){
+ const root=mkdtempSync(join(tmpdir(),'gcode-li-'))
+ const db=new LinkedIn(root)
+ const change=(action,args={},actor=admin)=>db.change({id:'li-2027-01-04',version:1,action,...args},actor,now)
+ return {db,change,root}
+}
+test('2027 RD · 157 espacios, rotación, feriados y meses extremos',()=>{
+ const r=calendar()
+ assert.deepEqual(r,calendar());assert.equal(new Set(r.map(x=>x.id)).size,157)
+ assert.equal(new Set(r.map(x=>x.title)).size,157)
+ assert.equal(r.filter(x=>x.product==='ComandPOS').length,52)
+ assert.equal(r.filter(x=>x.text).length,13)
+ assert.equal(r[0].utc,'2027-01-01T13:00:00.000Z')
+ assert.equal(r.at(-1).rd,'2027-12-31T09:00')
+ assert.equal(r[2].utc,'2027-01-06T14:00:00.000Z')
+ assert.ok(holidays['01-01']);assert.throws(()=>utc('2027-02-29T11:00'))
+ assert.throws(()=>utc('2028-01-01T00:00'))
+ assert.ok(r.every(x=>x.brand==='GCODE'&&x.page===page))
+})
+test('permisos, fecha en el pasado, límites, cancelación e invalidación',()=>{
+ const {db,change,root}=make(),v=db.state.rows[1]
+ assert.throws(()=>change('review',{}, {role:'viewer'}))
+ assert.throws(()=>change('save',{values:{...v,text:'a'.repeat(3001)}}))
+ assert.throws(()=>change('save',{values:{...v,rd:db.state.rows[2].rd}}))
+ assert.throws(()=>db.change({id:v.id,action:'save',version:1,values:{...v,rd:'2027-01-06T11:00'}},admin,new Date('2027-02-01')))
+ change('review')
+ assert.throws(()=>change('approve',{}, {role:'editor'}))
+ change('approve')
+ assert.equal(db.state.rows[1].approval.hash,digest(v))
+ assert.throws(()=>change('queue'))
+ change('save',{values:{...v,text:'Un cambio manual'}})
+ assert.equal(db.state.rows[1].approval,null)
+ assert.throws(()=>change('approve'))
+ change('cancel',{version:2})
+ assert.equal(new LinkedIn(root).state.rows[1].status,'cancelado')
+})
+test('cola exclusivamente local, página equivocada, idempotencia de lotes y cambios manuales',()=>{
+ const {db,change}=make()
+ db.state.rows[1].page='otra'
+ assert.throws(()=>change('review'))
+ db.state.rows[1].page=page
+ change('review');change('approve');change('resume');change('queue')
+ assert.throws(()=>change('queue'));assert.equal(db.state.rows[1].remoteId,null)
+ const x=db.state.rows[13]
+ change('save',{id:x.id,values:{...x,text:'Edición propia'}})
+ change('batch',{month:'2027-02'})
+ const old=db.snapshot().rows
+ change('batch',{month:'2027-02'})
+ assert.deepEqual(db.snapshot().rows,old);assert.equal(old[13].text,'Edición propia')
+ assert.throws(()=>change('save',{id:x.id,version:2,values:{...x,format:'encuesta'}}))
+})
+test('Buffer consulta sin mutaciones, ignora perfiles, planes bloqueados y fallos',async()=>{
+ const run=async c=>check.inspect({organizationId:'org'},async(_,o)=>{
+  assert.match(JSON.parse(o.body).query,/^query/);return {ok:true,json:async()=>({data:{channels:[{organizationId:'org',service:'linkedin',...c}]}})}
+ })
+ assert.match((await run({externalLink:'https://linkedin.com/in/gcoderd'})).status,/incorrecta/)
+ assert.match((await run({externalLink:'https://www.linkedin.com/company/gcoderd/',isLocked:true})).status,/restringido/)
+ assert.equal((await check.inspect({},async()=>{throw Error('offline')})).enabled,false)
+})
+test('calendario anual, borradores, exportación y arte de cada mes',async()=>{
+ const {db,change}=make()
+ const rows=db.snapshot(['Semanal']).rows
+ assert.equal(db.snapshot(['Semanal']).drafts.length,4)
+ const ics=await exportFiles('.',rows,'ics')
+ assert.equal(ics.toString().split('BEGIN:VEVENT').length,158)
+ assert.ok((await exportFiles('.',rows,'csv')).toString().includes('2027-12-31'))
+ if(!existsSync('assets/Inter700.ttf'))return
+ for(let i=2;i<=12;i++)change('batch',{month:'2027-'+String(i).padStart(2,'0')})
+ const all=db.snapshot().rows
+ assert.equal(new Set(all.map(x=>x.text)).size,157)
+ for(const x of all)for(let n=0;n<(x.format==='pdf'?x.lines.length:x.lines.length?1:0);n++)assert.ok(artwork('.',x,n).includes('GCODE'))
+ const zip=await exportFiles('.',rows.slice(0,13),'zip')
+ assert.ok(zip.includes('documento.pdf')&&zip.includes('guion.txt')&&zip.includes('imagen.png'))
+})
