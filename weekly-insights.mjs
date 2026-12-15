@@ -17,8 +17,8 @@ export function reporting(m,calendars,now=Date.now()){
   for(const s of c.slots){
    if(s.date<new Date(now-7*DAY).toISOString().slice(0,10))continue;
    const pending=['waiting_resources','awaiting_approval','producing'].includes(s.status)&&Date.parse(s.deadline)-now<45*60000;
-   if(!pending&&!['needs_attention','missed','missed_approval','visual_review','replacement_attention'].includes(s.status))continue;
-   alerts.push({date:s.date,title:s.editorial?.title||s.key,reason:pending?'Menos de 45 minutos para publicar':s.status==='missed_approval'?'Venció la aprobación':/audio|voz/i.test(s.error||'')?'Revisar locución':'Revisar producción'});
+   if(!pending&&!['needs_attention','delivery_attention','missed','missed_approval','visual_review','replacement_attention'].includes(s.status))continue;
+   alerts.push({date:s.date,title:s.editorial?.title||s.key,reason:s.status==='delivery_attention'?(s.error||'Revisar entrega'):pending?'Menos de 45 minutos para publicar':s.status==='missed_approval'?'Venció la aprobación':/audio|voz/i.test(s.error||'')?'Revisar locución':'Revisar producción'});
   }
  }
  for(const x of m.metrics.filter(a=>rows.has(a.delivery_id)).sort((a,b)=>a.at.localeCompare(b.at))){
