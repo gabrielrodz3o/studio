@@ -1,4 +1,5 @@
 import {readFile,writeFile,rename} from 'node:fs/promises';
+import {insights} from './direction-insights.mjs';
 import {randomUUID} from 'node:crypto';
 const fields=['contacts','qualified','meetings','upcoming','quotes','sales','dop','usd','overdue','priority','pos','web','software','other'];
 export async function commercial(dir,d){
@@ -54,5 +55,5 @@ export async function executive(data,programs,dir,ads,now=Date.now()){
      currency:first.currency,cost,clicks,impressions,cpc:clicks>0?cost/clicks:null,
      ctr:impressions>0&&clicks!==null?100*clicks/impressions:null,last:rows.map(x=>x.day).sort().at(-1)};
  });
- return {start,end,channels,tests,crm,agenda,pending,campaigns,stale:!crm||now-Date.parse(crm.at)>8*3600000,slots:slots.reduce((a,s)=>({...a,[s.status]:(a[s.status]||0)+1}),{}),cost:sum(entries,'actual_usd'),unknown:entries.filter(e=>e.state==='completed'&&!Number.isFinite(e.actual_usd)).length,ad:[...new Set(ad.map(a=>a.currency))].map(currency=>{const group=ad.filter(a=>a.currency===currency);return {currency,total:sum(group,'spend'),last:group.map(a=>a.day).sort().at(-1),campaigns:new Set(group.map(a=>a.campaign)).size}})}
+ return {direction:insights(data,now),start,end,channels,tests,crm,agenda,pending,campaigns,stale:!crm||now-Date.parse(crm.at)>8*3600000,slots:slots.reduce((a,s)=>({...a,[s.status]:(a[s.status]||0)+1}),{}),cost:sum(entries,'actual_usd'),unknown:entries.filter(e=>e.state==='completed'&&!Number.isFinite(e.actual_usd)).length,ad:[...new Set(ad.map(a=>a.currency))].map(currency=>{const group=ad.filter(a=>a.currency===currency);return {currency,total:sum(group,'spend'),last:group.map(a=>a.day).sort().at(-1),campaigns:new Set(group.map(a=>a.campaign)).size}})}
 }
