@@ -14,7 +14,9 @@ export async function verifyBuffer(key,request=fetch){
   const {data,errors}=await response.json()
   const c=data?.channel
   if(errors?.length||!c)return finish('Verifica los permisos de la clave en Buffer')
-  if(c.id!==channelId||c.service!=='linkedin'||c.name.trim().toUpperCase()!=='GCODE'||!/^https:\/\/(www\.)?linkedin\.com\/company\/(gcoderd|146541963)\/?$/i.test(c.externalLink||''))return finish('Destino distinto de GCODE · bloqueado')
+  const name=String(c.name||'').trim().toUpperCase()
+  const verifiedHandle=name==='GCODERD'&&/^https:\/\/(www\.)?linkedin\.com\/company\/146541963\/?$/i.test(c.externalLink||'')
+  if(c.id!==channelId||c.service!=='linkedin'||(name!=='GCODE'&&!verifiedHandle)||!/^https:\/\/(www\.)?linkedin\.com\/company\/(gcoderd|146541963)\/?$/i.test(c.externalLink||''))return finish('Destino distinto de GCODE · bloqueado')
   if(c.isDisconnected!==false||c.isLocked!==false)return finish('Reconectar la página en Buffer')
   result.connected=true
   return finish(c.isQueuePaused?'GCODE conectada · Buffer en pausa':'GCODE conectada · LinkedIn Page')

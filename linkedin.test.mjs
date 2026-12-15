@@ -89,6 +89,9 @@ test('LinkedIn · verificación de un canal único sin publicar ni revelar secre
   return {ok:true,json:async()=>({data:{channel:{id:channelId,name:'GCODE',service:'linkedin',externalLink:'https://www.linkedin.com/company/gcoderd/',isDisconnected:false,isLocked:false,isQueuePaused:false,...patch}}})}
  })
  assert.equal((await run({})).connected,true)
+ assert.equal((await run({name:'gcoderd',externalLink:'https://www.linkedin.com/company/146541963'})).connected,true)
+ assert.equal((await run({name:'gcoderd',externalLink:'https://www.linkedin.com/company/146541964'})).connected,false)
+ assert.equal((await run({name:'gcoderd',externalLink:'https://www.linkedin.com/in/146541963'})).connected,false)
  for(const patch of [{service:'facebook'},{externalLink:'https://linkedin.com/in/gcoderd'},{isDisconnected:true},{id:'otro'},{isLocked:true}])assert.equal((await run(patch)).connected,false)
  assert.equal((await run({})).enabled,false)
  const error=await verifyBuffer('fixture',async()=>{throw Error('fixture')})
