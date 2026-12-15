@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Los platos ya llegaron a la mesa ocho.
+
+2
+00:00:06,000 --> 00:00:14,000
+En la comanda también aparecen dos bebidas.
+
+3
+00:00:14,000 --> 00:00:22,000
+Quien recibe el turno compara el pedido con lo que llegó a la mesa.
+
+4
+00:00:22,000 --> 00:00:30,000
+Las dos bebidas ya están servidas. ¿Quién confirma la entrega?

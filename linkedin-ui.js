@@ -10,7 +10,7 @@ export async function mount(panel,request,esc){
  const find=id=>data.rows.find(x=>x.id===id)
  const choose=(id,label,items,v)=>`<label>${label}<select id="${id}">${items.map(t=>opt(t,t,v)).join('')}</select></label>`
  const art=(x,i=0)=>`<img loading="lazy" alt="${esc(x.alt)}" src="${url}/art?id=${x.id}&amp;n=${i}&amp;v=${x.version}">`
- const fmt=x=>x.format==='video'?'Vídeo · guion':x.format==='pdf'?'PDF':x.format
+ const fmt=x=>x.format==='video'?(x.demo?'Vídeo · simulación':'Vídeo · guion'):x.format==='pdf'?'PDF':x.format
  function view(){
   const end=new Date(Date.parse(start+'T12:00Z')+7*864e5).toISOString().slice(0,10)
   const rows=data.rows.filter(x=>(mode==='Semana'?x.rd>=start&&x.rd<end:mode==='Lista'||x.rd.startsWith(month))&&Object.entries(filter).every(([k,v])=>!v||x[k]===v)).sort((a,b)=>a.rd.localeCompare(b.rd))
@@ -20,7 +20,7 @@ export async function mount(panel,request,esc){
   <details><summary>Conexiones y capacidades · ${esc(data.buffer.status)}</summary>
   <p>Cuenta prevista <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/gcoderd/">GCODE · 146541963</a>. Última consulta de Buffer: ${esc(data.buffer.checked||'pendiente')}. <a href="https://publish.buffer.com/channels" target="_blank" rel="noopener">Administrar canales</a></p>
   <p>Studio genera y exporta. La cola es interna. Ningún registro equivale a una programación aceptada por LinkedIn.</p>
-  <div class="li-scroll"><table><thead><tr><th>Formato</th><th>Studio · creación y vista</th><th>Buffer · envío / agenda</th><th>API directa · envío / agenda</th><th>Estado / cancelar / métricas</th></tr></thead><tbody>${['Texto','Imagen','PDF','Vídeo','Enlace','Encuesta'].map(f=>`<tr><td>${f}</td><td>${f==='Vídeo'?'Guion y miniatura':f==='Encuesta'?'No disponible':'Local'}</td><td>${f==='Encuesta'?'No disponible':'Por verificar'}</td><td>Sin conexión</td><td>Sin datos</td></tr>`).join('')}</tbody></table></div>
+  <div class="li-scroll"><table><thead><tr><th>Formato</th><th>Studio · creación y vista</th><th>Buffer · envío / agenda</th><th>API directa · envío / agenda</th><th>Estado / cancelar / métricas</th></tr></thead><tbody>${['Texto','Imagen','PDF','Vídeo','Enlace','Encuesta'].map(f=>`<tr><td>${f}</td><td>${f==='Vídeo'?'Guion y miniatura · dos simulaciones en enero':f==='Encuesta'?'No disponible':'Local'}</td><td>${f==='Encuesta'?'No disponible':'Por verificar'}</td><td>Sin conexión</td><td>Sin datos</td></tr>`).join('')}</tbody></table></div>
   <p>Seguimiento a 7 y 28 días pendiente de publicaciones confirmadas. Feriados orientativos según <a href="https://date.nager.at/api/v3/PublicHolidays/2027/DO">Nager.Date</a>. Verifica traslados antes de programar.</p></details>
   <details><summary>LinkedIn · Borradores para revisión (${data.drafts.length})</summary>${data.drafts.map(t=>`<p class="li-copy">${esc(t)}</p>`).join('<hr>')}</details>
   <div class="li-tools">${choose('view','Vista',['Mes','Semana','Lista'],mode)}
@@ -40,7 +40,7 @@ export async function mount(panel,request,esc){
   const area=(k,label,v)=>`<label>${label}<textarea rows="5" name="${k}">${esc(v)}</textarea></label>`
   d.innerHTML=`<div class="li-tools">${btn('close','Cerrar')}<strong>${esc(x.status)} · v${x.version}</strong>${btn('copy','Copiar texto')}</div>
   <p>Original ${x.original.replace('T',' ')} RD · ${esc(x.utc)} · ${esc(x.alerts.join(' · '))}</p>
-  <div class="li-columns"><section><h3>GCODE · ${x.product}</h3><p class="li-copy">${esc(x.text||'Idea pendiente de preparar')}</p>
+  <div class="li-columns"><section>${x.demo?'<video controls muted preload="metadata" style="width:100%" src="/api/linkedin/demo?id='+x.id+'"></video>':''}<h3>GCODE · ${x.product}</h3><p class="li-copy">${esc(x.text||'Idea pendiente de preparar')}</p>
   ${x.lines.length?Array.from({length:x.format==='pdf'?x.lines.length:1},(_,i)=>art(x,i)).join(''):''}</section>
   <div class="li-fields">${field('title','Tema')}${field('rd','Fecha y hora RD','datetime-local')}${field('owner','Responsable')}${field('audience','Público')}${field('objective','Objetivo')}
   <label>Formato<select name="format">${['texto','imagen','pdf','video','enlace'].map(v=>opt(v,v,x.format)).join('')}</select></label>

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Uno se sirve en el salón. El otro sale para llevar.
+
+2
+00:00:06,000 --> 00:00:13,000
+El pedido 31 va a la mesa. El 32 es para llevar.
+
+3
+00:00:13,000 --> 00:00:21,000
+Compara el número de la comanda con el que figura en el empaque.
+
+4
+00:00:21,000 --> 00:00:28,000
+¿Cómo confirma tu equipo el destino antes de entregar el pedido?

@@ -79,5 +79,5 @@ test('calendario anual, borradores, exportación y arte de cada mes',async()=>{
  assert.equal(new Set(all.map(x=>x.text)).size,157)
  for(const x of all)for(let n=0;n<(x.format==='pdf'?x.lines.length:x.lines.length?1:0);n++)assert.ok(artwork('.',x,n).includes('GCODE'))
  const zip=await exportFiles('.',rows.slice(0,13),'zip')
- assert.ok(zip.includes('documento.pdf')&&zip.includes('guion.txt')&&zip.includes('imagen.png'))
+ assert.ok(zip.includes('documento.pdf')&&zip.includes('simulacion.mp4')&&zip.includes('subtitulos.srt')&&zip.includes('guion.txt')&&zip.includes('imagen.png'))
 })

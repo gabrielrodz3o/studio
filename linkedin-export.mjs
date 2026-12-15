@@ -1,3 +1,4 @@
+import {demo} from './linkedin.mjs'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {crc32} from 'node:zlib'
@@ -108,7 +109,11 @@ export async function exportFiles(root,rows,ext){
   if(!['pdf','imagen','video'].includes(x.format))continue
   files.push([prefix+'descripcion.txt',x.alt+'\n\n'+x.lines.join('\n')])
   if(x.format==='video'){
-   todo.push(x.id+' · grabar y revisar subtítulos')
+   const day=demo(x)
+   if(day){
+    for(const ext of ['mp4','srt'])files.push([prefix+(ext==='mp4'?'simulacion.mp4':'subtitulos.srt'),readFileSync(join(root,'linkedin-media',day+'.'+ext))])
+   }
+   todo.push(x.id+(day?' · validar la simulación sin audio y sus subtítulos':' · grabar y revisar subtítulos'))
    files.push([prefix+'guion.txt',x.lines.join('\n')])
   }
   const images=[]

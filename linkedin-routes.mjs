@@ -1,4 +1,4 @@
-import {LinkedIn} from './linkedin.mjs'
+import {LinkedIn,demo} from './linkedin.mjs'
 import {artwork,exportFiles} from './linkedin-export.mjs'
 import {readFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
@@ -26,6 +26,12 @@ export function linkedinRoutes(root,weekly){
   const send=(mime,b,filename)=>{
    res.writeHead(200,{'Content-Type':mime,'Cache-Control':'private, no-store','Content-Security-Policy':"default-src 'none'",...(filename?{'Content-Disposition':'attachment; filename="'+filename+'"'}:{})})
    return res.end(b)
+  }
+  if(path==='/demo'){
+   const row=db.state.rows.find(r=>r.id===q.get('id'))
+   const day=row&&demo(row)
+   if(!day)return json(404,{error:'Simulación no disponible'})
+   return send('video/mp4',readFileSync(join(root,'linkedin-media',day+'.mp4')))
   }
   if(path==='/art'){
    const x=db.state.rows.find(r=>r.id===q.get('id')),n=Number(q.get('n')||0)

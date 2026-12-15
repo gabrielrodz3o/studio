@@ -14,11 +14,15 @@ export function utc(rd){
 }
 const formats=['texto','imagen','pdf','video','enlace']
 const ranges={texto:[500,1100],imagen:[250,650],pdf:[180,450],video:[150,400],enlace:[250,600]}
+export function demo(x){
+ const day=x.id.slice(-2)
+ return x.format==='video'&&['13','27'].includes(day)&&x.id==='li-2027-01-'+day&&x.version===1&&x.title===january[day][1]&&JSON.stringify(x.lines)===JSON.stringify(january[day][4])?day:null
+}
 export function warnings(x){
  const [a,b]=ranges[x.format],n=[...x.text].length,out=[]
  if(holidays[x.rd.slice(5,10)])out.push(holidays[x.rd.slice(5,10)]+' · evaluar cambio de fecha')
  if(n&&(n<a||n>b))out.push('Extensión recomendada '+a+'–'+b)
- if(x.format==='video')out.push('Guion · falta grabar y revisar el vídeo')
+ if(x.format==='video')out.push(demo(x)?'Simulación sin audio · revisar antes de publicar':'Guion · falta grabar y revisar el vídeo')
  if(x.remoteId)out.push('Verificar en el proveedor')
  return out
 }
@@ -71,7 +75,7 @@ export class LinkedIn{
   const {rows,paused}=this.state
   const texts=new Map(),drafts=[...new Set([...topics.drafts,...weekly])]
   for(const x of rows)if(x.text&&x.status!=='cancelado'){const k=teachingKey([x.text]);texts.set(k,(texts.get(k)||0)+1)}
-  return {paused,connected:false,base:topics.base,page,rows:rows.map(x=>({...x,alerts:[...warnings(x),...editorialIssues([x.text,x.lines]),...(x.text&&drafts.some(t=>similarity(t,x.text)>=0.165)?['Tema similar a un borrador previo']:[]),...(texts.get(teachingKey([x.text]))>1?['Texto repetido']:[])],cta:x.text.trim().split('\n').at(-1),tags:x.text.match(/#[\p{L}\d_]+/gu)||[]})),drafts,holidays}
+  return {paused,connected:false,base:topics.base,page,rows:rows.map(x=>({...x,demo:demo(x),alerts:[...warnings(x),...editorialIssues([x.text,x.lines]),...(x.text&&drafts.some(t=>similarity(t,x.text)>=0.165)?['Tema similar a un borrador previo']:[]),...(texts.get(teachingKey([x.text]))>1?['Texto repetido']:[])],cta:x.text.trim().split('\n').at(-1),tags:x.text.match(/#[\p{L}\d_]+/gu)||[]})),drafts,holidays}
  }
  change(input,actor,now=new Date()){
   const {action,id,version}=input
