@@ -1,0 +1,38 @@
+{
+  "nombre": "gcode-compra-con-respaldo",
+  "brand_id": "gcode",
+  "layout": "brand",
+  "tipo": "carrusel",
+  "carousel_design": "content-first-v1",
+  "titular": "Un «sí» por chat no explica la compra",
+  "subtitulo": "Qué pedir, qué revisar y qué dejar registrado antes de comprar.",
+  "caption": "¿Quién aprobó esta compra y con qué información? Antes de automatizar, define qué datos debe traer la solicitud, quién revisa y qué decisión queda registrada. Este carrusel muestra un ejemplo ilustrativo, no una pantalla de un sistema instalado. Cuéntanos por WhatsApp cómo aprueban las compras en tu empresa: +1 849 540 6093.",
+  "cta": "Cuéntanos cómo aprueban las compras",
+  "slides": [
+    {
+      "titulo": "Un «sí» por chat no explica la compra",
+      "texto": "Si la aprobación queda separada del pedido, después toca reconstruir qué se autorizó, quién respondió y bajo qué condiciones.",
+      "ejemplo": "Mensaje: «Sí, dale».\n¿Qué producto y cantidad?\n¿A qué precio se autorizó?"
+    },
+    {
+      "titulo": "La solicitud debe permitir decidir",
+      "texto": "Pide producto, cantidad, costo estimado y motivo antes de enviarla a revisión. Así el encargado recibe una solicitud con contexto.",
+      "ejemplo": "Solicitud: 2 sillas de oficina\nEstimado total: RD$8,000\nMotivo: reemplazar sillas dañadas"
+    },
+    {
+      "titulo": "Revisar no es solo pulsar aprobar",
+      "texto": "Define quién revisa según el monto y qué debe comprobar: necesidad, presupuesto y cotización. Si falta información, devuelve la solicitud.",
+      "ejemplo": "Revisa: responsable de compras\nFalta: cotización del proveedor\nDecisión: solicitar el documento"
+    },
+    {
+      "titulo": "Que la aprobación deje una respuesta",
+      "texto": "Vincula la decisión con la solicitud: responsable, fecha, monto autorizado y comentario. Compras debe poder consultar esas condiciones antes de actuar.",
+      "ejemplo": "Estado: aprobada · 10 dic. 2026\nResponsable: Ana, encargada\nHasta RD$8,000 · incluye entrega"
+    },
+    {
+      "titulo": "¿Qué paso se pierde en tu empresa?",
+      "texto": "Cuéntanos por WhatsApp cómo pasa una compra de la solicitud a la aprobación. Ese recorrido ayuda a definir tu proyecto de software.",
+      "ejemplo": "Puedes escribirnos:\n«Pedimos por chat y después\nno encontramos la aprobación»."
+    }
+  ]
+}

@@ -33,6 +33,9 @@ export function validar(sb) {
     const fail = s => errores.push(`Escena ${i + 1}: ${s}`)
     if (!e || typeof e !== 'object') { fail('inválida'); continue }
     if(e.voice_take!=null&&(!Number.isInteger(e.voice_take)||e.voice_take<0||e.voice_take>20))fail('Toma de voz inválida');
+    if(e.factory_scene!=null&&(e.tipo!=='media'||!['arrival','chaos','connect','stock','approval','production','dispatch','closing'].includes(e.factory_scene)))fail('Escena de fábrica inválida');
+    for(const field of ['software_notes','software_steps'])if(e[field]!=null&&(!Array.isArray(e[field])||e[field].length<3||e[field].length>4||e[field].some(v=>typeof v!=='string'||v.length>40)))fail('Textos de software inválidos');
+    if(e.software_story!=null){if(e.tipo!=='media'||!['app','erp','web','automation'].includes(e.software_story))fail('Línea de software inválida');if(!['problem','solution','detail','process','closing'].includes(e.software_beat))fail('Momento narrativo inválido')}
     if(e.tipo==='media'){
       if(e.layout&&!['steps','question','cards','split','minimal'].includes(e.layout))fail('Diseño editorial inválido')
       for(const k of ['step','steps'])if(e[k]!=null&&(!Number.isInteger(e[k])||e[k]<1||e[k]>30))fail('Numeración inválida')
@@ -43,6 +46,9 @@ export function validar(sb) {
       if(e.fit&&!['contain','cover'].includes(e.fit))fail('Encuadre inválido')
       for(const k of ['focus_x','focus_y'])if(e[k]!=null&&(!Number.isFinite(e[k])||e[k]<0||e[k]>100))fail('Encuadre fuera de rango')
       if(e.clip_start!=null&&(!Number.isFinite(e.clip_start)||e.clip_start<0||e.clip_start>3600))fail('Inicio de clip inválido')
+      if(e.clip_sync!=null&&typeof e.clip_sync!=='boolean')fail('Sincronización de clip inválida')
+      if(e.clip_duration!=null&&(!Number.isFinite(e.clip_duration)||e.clip_duration<=0||e.clip_duration>60))fail('Duración del clip inválida')
+      if(e.clip_sync&&!(e.media_kind==='video'&&e.clip_duration>0))fail('Sincronización requiere video y duración')
       if(e.shade!=null&&(!Number.isFinite(e.shade)||e.shade<0||e.shade>1))fail('Sombra inválida')
     }
     if(e.overlay){const o=e.overlay;if(typeof o.text!=='string'||o.text.length>55||!Number.isFinite(o.x)||o.x<0||o.x>1000||!Number.isFinite(o.y)||o.y<60||o.y>1850||!Number.isFinite(o.size)||o.size<20||o.size>120||!/^#[a-f0-9]{6}$/i.test(o.color||''))fail('Texto superpuesto inválido')}

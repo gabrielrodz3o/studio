@@ -47,4 +47,29 @@ class TimingTest(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'marca'):
                 align('Consulta ComandPOS.', [{'text':'Consulta '+name+'.','offsets':{'from':0,'to':2500}}],3)
 
+class GcodeAliasTest(unittest.TestCase):
+    def test_spanish_letter_name_keeps_checks_and_timings(self):
+        r=align('En GCODE, sin copiar.', [{'text':'En GeCode, sin copiar.','offsets':{'from':0,'to':2500}}],3)
+        self.assertTrue(r['critical_words_checked'])
+        self.assertFalse(r['human_review'])
+        self.assertEqual([w['word'] for w in r['words']],['En','GCODE,','sin','copiar.'])
+    def test_alias_does_not_hide_missing_negation_or_another_brand(self):
+        for heard in ['En GeCode, con copiar.', 'En Decode, sin copiar.']:
+            with self.subTest(heard=heard), self.assertRaises(ValueError):
+                align('En GCODE, sin copiar.', [{'text':heard,'offsets':{'from':0,'to':2500}}],3)
+
+class TutorialQuantitiesTest(unittest.TestCase):
+    def test_actual_tutorial_word_digit_transcription(self):
+        text='Selecciona las bebidas y ajusta la cantidad. Aquí movemos dos, no las cuatro.'
+        heard='Sevecciona las bebidas y ajuta la cantidad. Aquí movemos 2, no las 4.'
+        r=align(text,[{'text':heard,'offsets':{'from':90,'to':5490}}],5.5)
+        self.assertTrue(r['critical_words_checked'])
+        self.assertFalse(r['human_review'])
+        for changed in [heard.replace('2,','3,'),heard.replace('no las','las')]:
+            with self.assertRaises(ValueError):align(text,[{'text':changed,'offsets':{'from':90,'to':5490}}],5.5)
+    def test_noun_count_equivalence_and_compound_guard(self):
+        self.assertTrue(align('Separa dos bebidas.',[{'text':'Separa 2 bebidas.','offsets':{'from':0,'to':1800}}],2)['critical_words_checked'])
+        for original,heard in [('Movemos dos mil pesos.','Movemos 2 mil pesos.'),('Movemos dos pesos.','Movemos 2 pesos.')]:
+            with self.assertRaises(ValueError):align(original,[{'text':heard,'offsets':{'from':0,'to':1800}}],2)
+
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-08",
+  "request": "Aplicar Imágenes — Nueva dirección visual a la campaña DGII y publicar una nueva edición hoy",
+  "root_cause": "preparePiece priorizaba dgii_calendar y omitía la línea visual y su rotación",
+  "implementation": [
+    "Selección explícita dgii_line_id conservando calendario anterior",
+    "Referencias reales y cinco estilos con historial de rotación",
+    "Portada v5 con fecha, contador y logo auténtico compuestos por Studio",
+    "Edición adicional idempotente y retenida hasta revisión del trabajo exacto"
+  ],
+  "tests": {
+    "targeted": 24,
+    "full": 237,
+    "failures": 0
+  },
+  "deployment": {
+    "healthy": true,
+    "rollback_image": "gcode-studio:before-20261008T111432Z"
+  },
+  "edition": "dgii:2026-10-08:nueva-linea-v5",
+  "generation": "img_a4b3403d-c19d-4dd5-8e48-f1761c25b5ec",
+  "status": "published_all_three_visual_adaptation_partial",
+  "job_id": "job_b50c7421-15f1-4314-90ea-bedd11e42118",
+  "visual_review": "Tres láminas revisadas: texto íntegro, logo auténtico, fecha y contador correctos, alcance fiscal visible",
+  "model_requested": "gpt-image-2.5-sunburst-2026-09-08",
+  "provider_response_model": null,
+  "provider_request_succeeded": true,
+  "style": "cinematografica",
+  "generation_ms": 39877,
+  "cost_estimate_usd": 0.059715,
+  "cost_basis": "Estimación de Studio con uso reportado; no conciliada con factura",
+  "scheduled_at": "2026-10-08T11:18:54.386Z",
+  "user_feedback": "El usuario considera que la publicación no refleja el acabado de los cinco ejemplos",
+  "visual_comparison": {
+    "references_inspected": [
+      "cinematografica",
+      "papel-editorial",
+      "tecnologica",
+      "restaurante-3d",
+      "editorial-impacto"
+    ],
+    "verified_gap": "La portada v5 usa fondo generado, pero calendarCover mantiene composición fija; páginas 2 y 3 conservan plantilla informativa blanca. No equivale a los diseños completos de las referencias.",
+    "status": "Adaptación visual parcial; no marcar aceptación estética",
+    "next_step": "Confirmar que el usuario está viendo la edición nueva y adaptar la composición completa, mostrando vista previa antes de otro envío"
+  },
+  "published_links": {
+    "instagram": "https://www.instagram.com/p/DeOz4AWFtHJ/",
+    "facebook": "https://facebook.com/1901371183485176_1404996678512530",
+    "tiktok": "https://tiktok.com/@g.code.rd/video/7694255075400666388"
+  },
+  "v6": {
+    "status": "deployed_preview_ready_not_published",
+    "job_id": "job_b6ac2d22-8f26-4e21-a337-c111fd3af6f7",
+    "generation_id": "img_b819548a-8ed2-4c20-8c69-2b49bece9c42",
+    "style": "tecnologica",
+    "tests_passed": 238,
+    "rollback_image": "gcode-studio:before-20261008T123800Z",
+    "generation_ms": 38007,
+    "cost_estimate_usd": 0.05976,
+    "visual_review": "Tres páginas revisadas, texto íntegro, fecha y alcance conservados, tratamiento coherente, logo auténtico y CTA. Valoración estética pendiente del usuario.",
+    "changes": [
+      "La composición visual v6 se aplica a las tres páginas",
+      "Tratamientos diferenciados para cinco direcciones",
+      "Se mantienen las composiciones anteriores para trabajos existentes"
+    ],
+    "delivery_count": 0
+  }
+}

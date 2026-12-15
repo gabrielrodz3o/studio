@@ -195,7 +195,7 @@ function titular(lineas,y,t,t0=0,size=96,color=C.navy,acento=C.orange){return li
 let SCENES=[],TOTAL=0,SFX=[],CURRENT_STORY={};
 function cargar(sb){CURRENT_STORY=sb;let acc=0;SCENES=sb.escenas.map(e=>{const s={...e,palabras:sb.subtitulos===true&&(e.voz_recorte_inicio||e.voz_recorte_fin||e.palabras?.map(w=>w.word).join(' ')===(e.voz||'').trim().split(/\s+/).join(' '))?e.palabras:[],t0:acc};acc+=e.dur;return s;});TOTAL=acc;
  // Sonidos sincronizados que el renderizador mezcla con la música.
- SFX=[];SCENES.forEach(s=>{if(s.tipo==='caos_acumulado')(s.frases||[]).forEach((_,i)=>SFX.push(['pop',s.t0+.5+i*.75]));
+ SFX=[];SCENES.forEach(s=>{if(s.factory_scene){const timing=window.factoryTiming?.(s)||{onset:s.voz_inicio??0,cue:(_,fallback)=>fallback};const at=(word,fallback)=>s.t0+timing.onset+timing.cue(word,fallback);if(['connect','closing'].includes(s.factory_scene))SFX.push(['whoosh',s.t0+timing.onset]);if(s.factory_scene==='arrival')SFX.push(['pop',at('pedido',.3)]);if(s.factory_scene==='approval')SFX.push(['tap',at('revisa',.5)],['stamp',at('aprueba',1.3)]);if(s.factory_scene==='stock')SFX.push(['ding',at('materiales',.5)]);if(s.factory_scene==='dispatch')SFX.push(['ding',at('Ventas',3)]);}if(s.tipo==='caos_acumulado')(s.frases||[]).forEach((_,i)=>SFX.push(['pop',s.t0+.5+i*.75]));
   if(s.tipo==='tablet_comanda')SFX.push(['tap',s.t0+1.0],['tap',s.t0+1.8],['tap',s.t0+2.9]);
   if(s.tipo==='pantalla_cocina')SFX.push(['ding',s.t0+.85],['ding',s.t0+2.1]);
   if(s.tipo==='caja_cuadra')SFX.push(['stamp',s.t0+2.3]);

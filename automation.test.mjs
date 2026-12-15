@@ -53,3 +53,20 @@ test('story refresh replaces failed deliveries only after exact visual QA, prese
  await f.a.refreshStory({id:s.id,action:'release',visual_reviewed:true,expected_job_id:s.job_id},'owner');assert.equal(f.m.data.deliveries.filter(d=>d.job_id===s.job_id).length,2);assert.ok(prior.every(d=>d.status==='failed'));await f.a.refreshStory({id:s.id,action:'release',visual_reviewed:true,expected_job_id:s.job_id},'owner');assert.equal(f.m.data.deliveries.filter(d=>d.job_id===s.job_id).length,2);
 });
 for(const status of ['claimed','uncertain','published','blocked'])test('story visual refresh refuses '+status+' receipt',async t=>{const f=await fixture(t);await tick(f.a);await f.a.configure({...f.a.data.config,publication_mode:'automatic'},'owner');const s=f.a.data.slots.find(s=>s.key==='story-13');s.editorial={story:true};const p=f.m.data.pieces.find(p=>p.automation_slot===s.id);f.m.data.deliveries.push({id:'protected',piece_id:p.id,job_id:s.job_id,status});await assert.rejects(f.a.refreshStory({id:s.id,action:'prepare',revision:'visual-v1',expected_job_id:s.job_id},'owner'),/concilia/)});
+
+test('daily Instagram starts October 20 without duplicating Monday or replacing feed',async t=>{
+ const videoSchedule={effective_date:'2026-10-03',production_time:'04:00',publish_time:'07:00'};
+ for(let n=20;n<=26;n++){
+  const slots=calendar(`2026-10-${n}`,{videoSchedule}),v=slots[0];
+  assert.deepEqual(v.targets.map(t=>t.channel).sort(),['facebook','instagram','tiktok']);
+  assert.ok(v.targets.every(t=>t.at===`2026-10-${n}T11:00:00.000Z`));
+  assert.equal(v.daily_instagram,true);
+ }
+ const f=await fixture(t,'2026-10-20T10:30:00Z');
+ await f.a.configure({...f.a.data.config,publication_mode:'automatic',daily_video_schedule:videoSchedule},'owner');
+ await tick(f.a);
+ const v=f.a.data.slots.find(s=>s.key==='video'),feed=f.a.data.slots.find(s=>s.key==='feed');
+ assert.ok(feed.job_id);assert.equal(f.a.replacementForFeed('2026-10-20'),null);
+ assert.equal(f.m.data.deliveries.filter(d=>d.job_id===v.job_id).length,3);
+ await tick(f.a);assert.equal(f.m.data.deliveries.filter(d=>d.job_id===v.job_id).length,3);
+});

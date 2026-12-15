@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "enabled": false,
+  "topics": [
+    {
+      "id": "tutorial-dividir-cuenta",
+      "brand_id": "comandpos",
+      "module": "POS",
+      "title": "Separa dos bebidas de la cuenta",
+      "hook": "«Yo pago mis dos bebidas».",
+      "hook_voice": "Están en la misma mesa, pero un cliente quiere pagar sus dos bebidas aparte.",
+      "takeaway": "¿Quieres ver estas funciones en tu negocio? Escríbenos y te orientamos.",
+      "shots": [
+        {
+          "source": "POS/05_Dividir_cuenta/sin_intro.mp4",
+          "start": 56,
+          "end": 64,
+          "crop": [
+            0,
+            170,
+            350,
+            400
+          ],
+          "title": "Elige la cantidad",
+          "voice": "Selecciona las bebidas y ajusta la cantidad. Aquí movemos dos, no las cuatro.",
+          "claim": "En Dividir cuenta se puede seleccionar una cantidad parcial de un producto.",
+          "redactions": [],
+          "expected_source_sha256": "3eec64b287f7f0e1153331c70e6e645dbe044f7d61e1f3cc66a3ea6dac755f6e"
+        },
+        {
+          "source": "POS/05_Dividir_cuenta/sin_intro.mp4",
+          "start": 68,
+          "end": 76,
+          "crop": [
+            0,
+            85,
+            680,
+            500
+          ],
+          "title": "Crea su cuenta",
+          "voice": "Muévelas a una cuenta nueva. Las dos bebidas quedan separadas del resto de la mesa.",
+          "claim": "La pantalla muestra una segunda cuenta con dos bebidas separadas de la primera.",
+          "redactions": [],
+          "expected_source_sha256": "3eec64b287f7f0e1153331c70e6e645dbe044f7d61e1f3cc66a3ea6dac755f6e"
+        }
+      ],
+      "reviewed_by": "codex-visual-review",
+      "reviewed_at": "2026-10-12T14:22:39.832064+00:00",
+      "privacy_review": "passed",
+      "review_notes": "Recortes inspeccionados al inicio, mitad y final; audio original eliminado. Se excluyen cabecera con teléfono/RNC, empleados, PIN y subtítulos originales. Nómina: importes ocultos y tarjetas reordenadas."
+    },
+    {
+      "id": "tutorial-registrar-merma",
+      "brand_id": "comandpos",
+      "module": "Inventario",
+      "title": "Registra lo que se pierde en cocina",
+      "hook": "Una bandeja se cayó. ¿Lo registraste?",
+      "hook_voice": "Si se pierde un ingrediente, deja el motivo registrado para revisarlo después.",
+      "takeaway": "¿Quieres ver estas funciones en tu negocio? Escríbenos y te orientamos.",
+      "shots": [
+        {
+          "source": "Inventario/11_Registrar_merma/sin_intro.mp4",
+          "start": 36,
+          "end": 43,
+          "crop": [
+            500,
+            530,
+            590,
+            170
+          ],
+          "title": "Producto y cantidad",
+          "voice": "La merma identifica el producto y su cantidad. Así queda claro qué se perdió.",
+          "claim": "El formulario de merma permite indicar producto y cantidad.",
+          "redactions": [],
+          "expected_source_sha256": "dc9308030c827c0826be2f524f735434315a0ee3a3f2043024fb9c9e1345d347"
+        },
+        {
+          "source": "Inventario/11_Registrar_merma/sin_intro.mp4",
+          "start": 45,
+          "end": 52,
+          "crop": [
+            510,
+            570,
+            900,
+            150
+          ],
+          "title": "Explica la causa",
+          "voice": "Selecciona el tipo de merma y su causa. El registro conserva ese detalle.",
+          "claim": "El formulario incluye tipo de merma y causa específica.",
+          "redactions": [],
+          "expected_source_sha256": "dc9308030c827c0826be2f524f735434315a0ee3a3f2043024fb9c9e1345d347"
+        }
+      ],
+      "reviewed_by": "codex-visual-review",
+      "reviewed_at": "2026-10-12T14:22:39.832138+00:00",
+      "privacy_review": "passed",
+      "review_notes": "Recortes inspeccionados al inicio, mitad y final; audio original eliminado. Se excluyen cabecera con teléfono/RNC, empleados, PIN y subtítulos originales. Nómina: importes ocultos y tarjetas reordenadas."
+    },
+    {
+      "id": "tutorial-cotizacion-factura",
+      "brand_id": "comandpos",
+      "module": "Ventas",
+      "title": "De cotización a factura",
+      "hook": "Tu cliente aceptó la cotización.",
+      "hook_voice": "El cliente ya aceptó. Revisa la cotización antes de convertirla en factura.",
+      "takeaway": "¿Quieres ver estas funciones en tu negocio? Escríbenos y te orientamos.",
+      "shots": [
+        {
+          "source": "Ventas/01_Cotizacion_y_conversion/sin_intro.mp4",
+          "start": 85,
+          "end": 90,
+          "crop": [
+            1420,
+            70,
+            480,
+            190
+          ],
+          "title": "Convertir a factura",
+          "voice": "Desde el detalle de la cotización, encuentras la opción Convertir a factura.",
+          "claim": "El detalle de una cotización incluye el botón Convertir a Factura.",
+          "redactions": [],
+          "expected_source_sha256": "f049d2fbb5ea31e974abeed374eca0183d2df4cdbdfb9318c2764da3d5106c73"
+        },
+        {
+          "source": "Ventas/01_Cotizacion_y_conversion/sin_intro.mp4",
+          "start": 94,
+          "end": 101,
+          "crop": [
+            40,
+            900,
+            740,
+            86
+          ],
+          "title": "Revisa los productos",
+          "voice": "El formulario de factura carga los productos. Revisa los datos antes de continuar.",
+          "claim": "Después de convertir la cotización, el formulario de factura muestra los productos.",
+          "redactions": [],
+          "expected_source_sha256": "f049d2fbb5ea31e974abeed374eca0183d2df4cdbdfb9318c2764da3d5106c73"
+        }
+      ],
+      "reviewed_by": "codex-visual-review",
+      "reviewed_at": "2026-10-12T14:22:39.832140+00:00",
+      "privacy_review": "passed",
+      "review_notes": "Recortes inspeccionados al inicio, mitad y final; audio original eliminado. Se excluyen cabecera con teléfono/RNC, empleados, PIN y subtítulos originales. Nómina: importes ocultos y tarjetas reordenadas."
+    },
+    {
+      "id": "tutorial-estados-financieros",
+      "brand_id": "comandpos",
+      "module": "Contabilidad",
+      "title": "Resultados y balance: dos vistas",
+      "hook": "No todos los reportes dicen lo mismo.",
+      "hook_voice": "Para revisar tu negocio, empieza por elegir qué información necesitas consultar.",
+      "takeaway": "¿Quieres ver estas funciones en tu negocio? Escríbenos y te orientamos.",
+      "shots": [
+        {
+          "source": "Contabilidad/05_Estados_financieros/sin_intro.mp4",
+          "start": 14,
+          "end": 20,
+          "crop": [
+            280,
+            360,
+            510,
+            590
+          ],
+          "title": "Estado de resultados",
+          "voice": "El estado de resultados organiza las cuentas de ingresos y costos para revisarlas.",
+          "claim": "La vista Estado de Resultados muestra cuentas de ingresos y costos.",
+          "redactions": [],
+          "expected_source_sha256": "f0685963a7c2ad5c8ffda28c487c7c0540f49d11c54d1aad5492e48acef41573"
+        },
+        {
+          "source": "Contabilidad/05_Estados_financieros/sin_intro.mp4",
+          "start": 23,
+          "end": 29,
+          "crop": [
+            280,
+            360,
+            510,
+            590
+          ],
+          "title": "Balance general",
+          "voice": "Cambia a Balance General para consultar las cuentas de activos y pasivos.",
+          "claim": "La pestaña Balance General muestra las cuentas de activos y pasivos.",
+          "redactions": [],
+          "expected_source_sha256": "f0685963a7c2ad5c8ffda28c487c7c0540f49d11c54d1aad5492e48acef41573"
+        }
+      ],
+      "reviewed_by": "codex-visual-review",
+      "reviewed_at": "2026-10-12T14:22:39.832141+00:00",
+      "privacy_review": "passed",
+      "review_notes": "Recortes inspeccionados al inicio, mitad y final; audio original eliminado. Se excluyen cabecera con teléfono/RNC, empleados, PIN y subtítulos originales. Nómina: importes ocultos y tarjetas reordenadas."
+    },
+    {
+      "id": "tutorial-revision-nomina",
+      "brand_id": "comandpos",
+      "module": "Nomina",
+      "title": "Revisa la nómina por partes",
+      "hook": "Antes de cerrar, revisa la nómina.",
+      "hook_voice": "Revisar la nómina es más fácil cuando separas los totales y el detalle.",
+      "takeaway": "¿Quieres ver estas funciones en tu negocio? Escríbenos y te orientamos.",
+      "shots": [
+        {
+          "source": "Nomina/02_Procesar_la_nomina/sin_intro.mp4",
+          "start": 50,
+          "end": 56,
+          "crop": [
+            780,
+            250,
+            870,
+            160
+          ],
+          "title": "Bruto, deducciones y neto",
+          "voice": "El resumen distingue total bruto, deducciones y neto a pagar. Son conceptos diferentes.",
+          "claim": "El resumen de nómina distingue total bruto, deducciones y neto a pagar.",
+          "redactions": [
+            [
+              5,
+              33,
+              270,
+              32
+            ],
+            [
+              5,
+              133,
+              270,
+              32
+            ],
+            [
+              5,
+              233,
+              270,
+              32
+            ]
+          ],
+          "panels": [
+            [
+              785,
+              250,
+              280,
+              100
+            ],
+            [
+              1075,
+              250,
+              280,
+              100
+            ],
+            [
+              1365,
+              250,
+              280,
+              100
+            ]
+          ],
+          "expected_source_sha256": "8e71ea9cee0686ef230dc2d32508b901d20c891358992eaf92ac7004b64f0a7d"
+        },
+        {
+          "source": "Nomina/02_Procesar_la_nomina/sin_intro.mp4",
+          "start": 57,
+          "end": 63,
+          "crop": [
+            495,
+            435,
+            1150,
+            94
+          ],
+          "title": "Filtra la revisión",
+          "voice": "Puedes filtrar el detalle por sucursal, departamento y tipo para organizar la revisión.",
+          "claim": "La tabla de empleados en nómina incluye filtros de sucursal, departamento y tipo.",
+          "redactions": [],
+          "panels": [
+            [
+              500,
+              484,
+              190,
+              44
+            ],
+            [
+              692,
+              484,
+              190,
+              44
+            ],
+            [
+              884,
+              484,
+              190,
+              44
+            ]
+          ],
+          "expected_source_sha256": "8e71ea9cee0686ef230dc2d32508b901d20c891358992eaf92ac7004b64f0a7d"
+        }
+      ],
+      "reviewed_by": "codex-visual-review",
+      "reviewed_at": "2026-10-12T14:22:39.832141+00:00",
+      "privacy_review": "passed",
+      "review_notes": "Recortes inspeccionados al inicio, mitad y final; audio original eliminado. Se excluyen cabecera con teléfono/RNC, empleados, PIN y subtítulos originales. Nómina: importes ocultos y tarjetas reordenadas."
+    }
+  ],
+  "daily_enabled": false
+}

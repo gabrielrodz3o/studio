@@ -108,17 +108,49 @@ export async function voz(texto, v, { cacheOnly = false, take = 0 } = {}) {
       if (repetir) continue
       if (!url) throw new Error(`La voz sigue pendiente. taskId guardado: ${tarea.taskId}; vuelve a ejecutar para consultar la misma tarea.`)
       const crudo = join(CACHE, id + '.crudo')
-      const response = await fetch(url, { signal: AbortSignal.timeout(60000) })
-      if (!response.ok) throw new Error(`Descarga de audio: HTTP ${response.status}`)
-      await writeFile(crudo, Buffer.from(await response.arrayBuffer()))
-      const tempAudio = join(CACHE, id + '.tmp.wav')
-      await run('ffmpeg', ['-v', 'error', '-y', '-i', crudo, '-af',
-        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=48000',
-        '-ac', '1', tempAudio])
-      const dur = await duracion(tempAudio)
-      if (!(dur > 0)) throw new Error('Audio vacío')
+      const tempAudio=join(CACHE,id+'.tmp.wav')
+      let dur=0
+      for(let download=0;download<3;download++){
+        if(download)await sleep(3000*download)
+        let response
+        try{response=await fetch(url,{signal:AbortSignal.timeout(60000)})}
+        catch(e){if(download===2)throw e;continue}
+        if(!response.ok){
+          if((response.status>=500||response.status===429)&&download<2)continue
+          throw Error('Descarga de audio: HTTP '+response.status)
+        }
+        const bytes=Buffer.from(await response.arrayBuffer())
+        if(!bytes.length)continue
+        await writeFile(crudo,bytes)
+        dur=await restoreSpeech(crudo,tempAudio)
+        if(dur>0)break
+      }
+      if(!(dur>0)){
+        // A confirmed terminal empty result may use one replacement within the existing job budget.
+        if(tarea.intento===1&&process.env.STUDIO_JOB_ID&&!cacheOnly){
+          tarea={...tarea,estado:'audio_vacio',reintentar:true,retry_at:new Date(Date.now()+15000).toISOString()}
+          await guardar(registro,tarea);continue
+        }
+        throw new Error('Audio vacío: revisión requerida tras recuperar la descarga')
+      }
       await rename(tempAudio, limpio)
       return { archivo: limpio, dur, id }
     }
   } finally { await rm(lock, { recursive: true, force: true }) }
+}
+
+export async function restoreSpeech(input,output){
+ const trim='silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,';
+ const fx='highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=48000';
+ for(const filter of [trim+fx,fx]){
+  try{
+   await run('ffmpeg',['-v','error','-y','-i',input,'-af',filter,'-ac','1',output],{timeout:60000});
+   const sec=await duracion(output);
+   if(!Number.isFinite(sec)||sec<.25)continue;
+   const {stderr}=await run('ffmpeg',['-hide_banner','-i',output,'-af','volumedetect','-f','null','-'],{timeout:30000});
+   const peak=/max_volume:\s*(-?[0-9.]+) dB/.exec(stderr);
+   if(peak&&Number(peak[1])>-48)return sec;
+  }catch(e){if(e.code==='ENOENT'||e.killed||!/Invalid data|Invalid argument|End of file|could not find codec/i.test(e.message))throw e}
+ }
+ return 0;
 }

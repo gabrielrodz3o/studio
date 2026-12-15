@@ -1,0 +1,757 @@
+{
+  "review_date": "2026-10-12",
+  "status": "deployed-and-enabled",
+  "scope": "Daily ComandPOS Reel: real tutorial clips, no extra publication requested",
+  "source_root": "Desktop/GCODE/03_ComandPOS/Tutoriales",
+  "inventory": [
+    {
+      "source": "POS/01_Abrir_caja/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/02_Cerrar_caja/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/03_Abrir_mesa_y_comanda/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/04_Varias_cuentas/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/05_Dividir_cuenta/sin_intro.mp4",
+      "status": "selected-clips-only",
+      "marks_available": true
+    },
+    {
+      "source": "POS/06_Mover_mesa/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/07_Descuento/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/08_Quitar_articulo_y_limpiar/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/09_Unir_y_dividir_mesas/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/10_Facturar_efectivo/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/11_Facturar_combinado/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/12_Facturar_credito/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "POS/13_Facturar_con_RNC/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/01_Crear_un_servicio/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/02_Crear_un_producto/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/03_Crear_insumo_y_receta/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/04_Crear_categorias/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/05_Acompanantes/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/06_Ver_inventario_e_historial/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/07_Ajuste_de_inventario/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/08_Transferencias/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/09_Conteo_fisico/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/10_Orden_de_produccion/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/11_Registrar_merma/sin_intro.mp4",
+      "status": "selected-clips-only",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/12_Requisiciones/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/13_Requisiciones_recibidas/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/14_Crear_un_insumo_con_presentaciones/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/15_Crear_un_producto_completo/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/16_Crear_recetas_pasta_y_pizza/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Inventario/17_Los_dos_tipos_de_combo/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/01_Cotizacion_y_conversion/sin_intro.mp4",
+      "status": "selected-clips-only",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/02_Factura_de_venta/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/03_Nota_de_credito/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/04_Nota_de_debito/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/05_Movimientos_de_caja/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/06_Promociones/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Ventas/07_Facturacion_recurrente/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/01_Comprobantes_fiscales/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/02_Catalogo_de_cuentas/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/03_Libro_diario/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/04_Mayor_y_balanza/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/05_Estados_financieros/sin_intro.mp4",
+      "status": "selected-clips-only",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/06_Generar_contabilidad/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/07_Periodos_y_cierre/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/08_Conciliacion_bancaria/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/09_Retenciones_y_DGII/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/10_Resumen_y_analisis/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/11_Liquidaciones_tarjetas_y_apps/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/12_Conciliaciones_contables/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/13_Apertura_y_recurrentes/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Contabilidad/15_Impuestos_y_presupuesto/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/01_Calendarios_de_pago/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/02_Procesar_la_nomina/sin_intro.mp4",
+      "status": "selected-clips-only",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/03_Incentivos_y_deducciones/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/04_Historial_y_recibos/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/05_Auditoria_de_nomina/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/06_Regalia_pascual/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/07_Cierre_legal_mensual/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/08_Reportes_de_nomina/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/09_Costo_de_nomina/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/10_Configuracion_de_nomina/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/11_Reportes_fiscales/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/12_Provisiones_y_cesantia/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/13_Forecast_y_conciliacion/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    },
+    {
+      "source": "Nomina/14_Comisiones_del_personal/sin_intro.mp4",
+      "status": "not-reviewed",
+      "marks_available": true
+    }
+  ],
+  "selected_topics": [
+    {
+      "id": "tutorial-dividir-cuenta",
+      "module": "POS",
+      "title": "Separa dos bebidas de la cuenta",
+      "sources": [
+        {
+          "source": "POS/05_Dividir_cuenta/sin_intro.mp4",
+          "sha256": "3eec64b287f7f0e1153331c70e6e645dbe044f7d61e1f3cc66a3ea6dac755f6e",
+          "start": 56,
+          "end": 64,
+          "crop": [
+            0,
+            170,
+            350,
+            400
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "59ed9ab181a2295f73d33208a92246d1eedd04aead4037bd3bf1674e8176b0a3"
+        },
+        {
+          "source": "POS/05_Dividir_cuenta/sin_intro.mp4",
+          "sha256": "3eec64b287f7f0e1153331c70e6e645dbe044f7d61e1f3cc66a3ea6dac755f6e",
+          "start": 68,
+          "end": 76,
+          "crop": [
+            0,
+            85,
+            680,
+            500
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "c26a6958a3b9abceb920e1bcca7fe830e93a4c45dc498a31a79ee5e3e1f03cf1"
+        }
+      ]
+    },
+    {
+      "id": "tutorial-registrar-merma",
+      "module": "Inventario",
+      "title": "Registra lo que se pierde en cocina",
+      "sources": [
+        {
+          "source": "Inventario/11_Registrar_merma/sin_intro.mp4",
+          "sha256": "dc9308030c827c0826be2f524f735434315a0ee3a3f2043024fb9c9e1345d347",
+          "start": 36,
+          "end": 43,
+          "crop": [
+            500,
+            530,
+            590,
+            170
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "58ffc65cfb14231c3ea735c06dc0e4fd66dc1e653debf6fbcb95a2192d344a01"
+        },
+        {
+          "source": "Inventario/11_Registrar_merma/sin_intro.mp4",
+          "sha256": "dc9308030c827c0826be2f524f735434315a0ee3a3f2043024fb9c9e1345d347",
+          "start": 45,
+          "end": 52,
+          "crop": [
+            510,
+            570,
+            900,
+            150
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "67a191006e837ccb01a03fe9b51f71402700ef140f2d53506453ea5099f4a78e"
+        }
+      ]
+    },
+    {
+      "id": "tutorial-cotizacion-factura",
+      "module": "Ventas",
+      "title": "De cotización a factura",
+      "sources": [
+        {
+          "source": "Ventas/01_Cotizacion_y_conversion/sin_intro.mp4",
+          "sha256": "f049d2fbb5ea31e974abeed374eca0183d2df4cdbdfb9318c2764da3d5106c73",
+          "start": 85,
+          "end": 90,
+          "crop": [
+            1420,
+            70,
+            480,
+            190
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "22c0ee1afb9b64a8004c0d12aabaf702dacd40ddd45405ea38fb1271d86dd90f"
+        },
+        {
+          "source": "Ventas/01_Cotizacion_y_conversion/sin_intro.mp4",
+          "sha256": "f049d2fbb5ea31e974abeed374eca0183d2df4cdbdfb9318c2764da3d5106c73",
+          "start": 94,
+          "end": 101,
+          "crop": [
+            40,
+            900,
+            740,
+            86
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "66934758a1c67ea802f1d679c56ace3473bac80060ac13fcad64cb35a3aa7f55"
+        }
+      ]
+    },
+    {
+      "id": "tutorial-estados-financieros",
+      "module": "Contabilidad",
+      "title": "Resultados y balance: dos vistas",
+      "sources": [
+        {
+          "source": "Contabilidad/05_Estados_financieros/sin_intro.mp4",
+          "sha256": "f0685963a7c2ad5c8ffda28c487c7c0540f49d11c54d1aad5492e48acef41573",
+          "start": 14,
+          "end": 20,
+          "crop": [
+            280,
+            360,
+            510,
+            590
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "c3b086a599b24f2e1194b9af546c429badbe62a74c7ce7b4146290696cfae290"
+        },
+        {
+          "source": "Contabilidad/05_Estados_financieros/sin_intro.mp4",
+          "sha256": "f0685963a7c2ad5c8ffda28c487c7c0540f49d11c54d1aad5492e48acef41573",
+          "start": 23,
+          "end": 29,
+          "crop": [
+            280,
+            360,
+            510,
+            590
+          ],
+          "panels": [],
+          "redactions": [],
+          "clip_sha256": "94140009b9f506837451a68ad24fa9c0a31262c94f66e4b87e25e055b8e13947"
+        }
+      ]
+    },
+    {
+      "id": "tutorial-revision-nomina",
+      "module": "Nomina",
+      "title": "Revisa la nómina por partes",
+      "sources": [
+        {
+          "source": "Nomina/02_Procesar_la_nomina/sin_intro.mp4",
+          "sha256": "8e71ea9cee0686ef230dc2d32508b901d20c891358992eaf92ac7004b64f0a7d",
+          "start": 50,
+          "end": 56,
+          "crop": [
+            780,
+            250,
+            870,
+            160
+          ],
+          "panels": [
+            [
+              785,
+              250,
+              280,
+              100
+            ],
+            [
+              1075,
+              250,
+              280,
+              100
+            ],
+            [
+              1365,
+              250,
+              280,
+              100
+            ]
+          ],
+          "redactions": [
+            [
+              5,
+              33,
+              270,
+              32
+            ],
+            [
+              5,
+              133,
+              270,
+              32
+            ],
+            [
+              5,
+              233,
+              270,
+              32
+            ]
+          ],
+          "clip_sha256": "843c8fe8c0e0e82363c65b3df270b3f89e981fbe64ae5278b51c6bedfffc7c69"
+        },
+        {
+          "source": "Nomina/02_Procesar_la_nomina/sin_intro.mp4",
+          "sha256": "8e71ea9cee0686ef230dc2d32508b901d20c891358992eaf92ac7004b64f0a7d",
+          "start": 57,
+          "end": 63,
+          "crop": [
+            495,
+            435,
+            1150,
+            94
+          ],
+          "panels": [
+            [
+              500,
+              484,
+              190,
+              44
+            ],
+            [
+              692,
+              484,
+              190,
+              44
+            ],
+            [
+              884,
+              484,
+              190,
+              44
+            ]
+          ],
+          "redactions": [],
+          "clip_sha256": "2c6a3aebb376bb4d9530d371e868609cbf844e658b1ef50b625b324d566ef5b0"
+        }
+      ]
+    }
+  ],
+  "review_scope": "Only the ten selected clips were visually inspected. Other 60 tutorials are inventoried, not enabled or declared reviewed. Original audio and subtitle strips excluded; employee rows and corporate header excluded; payroll totals masked.",
+  "implementation": {
+    "tutorials.mjs": "Curated manifest, brand/resource/hash/rights/time/ROI validation; reviewed script builder; seven-day topic cooldown",
+    "editorial-calendar.mjs": "Select curated tutorial then legacy evidence; legacy topics also obey seven-day cooldown",
+    "creative.mjs": "Deterministic reviewed tutorial narration, no LLM script rewrite/purchase, persistent idempotency",
+    "local.mjs": "Authenticated asset import and tutorial catalog API; existing ideas/jobs integration",
+    "jobs.mjs": "Validate source clip duration independently of scene narration duration",
+    "media-scenes.js": "Voice-onset clock and stretch clip over scene, muted original audio; existing native renderer",
+    "alinear.py": "Narrow tutorial quantity aliases; preserve price, brand and negation checks"
+  },
+  "production": {
+    "host": "gcoderd2",
+    "url": "https://studio.gcoderd.com/",
+    "daily_enabled": true,
+    "schedule_RD": {
+      "generate": "04:00",
+      "publish_facebook_tiktok": "07:00"
+    },
+    "unchanged": [
+      "existing published slots",
+      "DGII",
+      "stories at 13:00 and 18:00",
+      "GCODE software series",
+      "n8n workflows",
+      "ad campaigns"
+    ],
+    "first_pilot": "job_fdb3da03-1ab3-4095-9d6c-50e2666f9d81",
+    "retry_pilot": "job_9c2cd193-8909-4b0e-a877-693cb8a6d744",
+    "final_pilot": "job_8606719e-b9c0-4309-9980-53f8fed5f4db",
+    "future_plan_simulation": [
+      {
+        "date": "2026-10-13",
+        "topic": "tutorial-registrar-merma",
+        "title": "Registra lo que se pierde en cocina",
+        "source": "tutorial"
+      },
+      {
+        "date": "2026-10-14",
+        "topic": "tutorial-cotizacion-factura",
+        "title": "De cotización a factura",
+        "source": "tutorial"
+      },
+      {
+        "date": "2026-10-15",
+        "topic": "tutorial-estados-financieros",
+        "title": "Resultados y balance: dos vistas",
+        "source": "tutorial"
+      },
+      {
+        "date": "2026-10-16",
+        "topic": "tutorial-revision-nomina",
+        "title": "Revisa la nómina por partes",
+        "source": "tutorial"
+      },
+      {
+        "date": "2026-10-17",
+        "topic": "1-educativo-1",
+        "title": "¿La cocina recibió el pedido correcto?",
+        "source": "legacy-evidence"
+      },
+      {
+        "date": "2026-10-18",
+        "topic": "1-educativo-10",
+        "title": "¿Qué revisar al terminar el turno?",
+        "source": "legacy-evidence"
+      },
+      {
+        "date": "2026-10-19",
+        "topic": "tutorial-dividir-cuenta",
+        "title": "Separa dos bebidas de la cuenta",
+        "source": "tutorial"
+      }
+    ],
+    "future_plan_note": "Selection simulation only: no additional jobs, approvals, ads or deliveries created.",
+    "pilot_url": "https://studio.gcoderd.com/api/centro/jobs/job_8606719e-b9c0-4309-9980-53f8fed5f4db/artifacts/video",
+    "backup_data": "/root/gcode-studio/backups/tutorials-20261012/"
+  },
+  "verification": {
+    "node_tests": {
+      "passed": 244,
+      "failed": 0
+    },
+    "alignment_tests": {
+      "passed": 15,
+      "failed": 0
+    },
+    "pilot_video": {
+      "status": "succeeded",
+      "seconds": 26.467,
+      "width": 1080,
+      "height": 1920,
+      "voices": 4,
+      "quality": {
+        "checked_at": "2026-10-12T14:50:08.706Z",
+        "checks": [
+          "Geometría de texto en cuadros de muestra",
+          "Duración de lectura",
+          "Audio y cuadros negros"
+        ],
+        "warnings": [],
+        "samples": [
+          {
+            "scene": 1,
+            "second": 1,
+            "overflow": []
+          },
+          {
+            "scene": 1,
+            "second": 5,
+            "overflow": []
+          },
+          {
+            "scene": 2,
+            "second": 6.4,
+            "overflow": []
+          },
+          {
+            "scene": 2,
+            "second": 13,
+            "overflow": []
+          },
+          {
+            "scene": 3,
+            "second": 14.4,
+            "overflow": []
+          },
+          {
+            "scene": 3,
+            "second": 21,
+            "overflow": []
+          },
+          {
+            "scene": 4,
+            "second": 22.4,
+            "overflow": []
+          },
+          {
+            "scene": 4,
+            "second": 26.066666666666663,
+            "overflow": []
+          }
+        ],
+        "status": "passed"
+      },
+      "creative_quality": {
+        "status": "passed",
+        "issues": []
+      },
+      "head_status": 200,
+      "range_status": 206,
+      "reused_segments": 3,
+      "rendered_segments": 1
+    },
+    "library": "10 actual clips imported, same-brand hashes checked",
+    "paid_script_requests": 0,
+    "additional_authorization_test": {
+      "passed": 1,
+      "failed": 0
+    },
+    "existing_assets_preserved": true,
+    "brands_and_campaigns_unchanged": true,
+    "pilot_voice": "Four phrases passed automatic transcription and semantic controls; not a claim of listening manually.",
+    "visual_preview": "Full-resolution final frames at 1, 10, 19 and 24 s inspected. Hook secondary text collision corrected in final revision; final cover re-inspected. No claim of manually listening to audio: voice validated with local ASR and critical-meaning checks."
+  },
+  "rollback": {
+    "initial_image": "gcode-studio:before-20261012T142424Z",
+    "disable": "Authenticated POST /api/v1/tutorials preserving manifest and setting daily_enabled=false; this leaves legacy daily generation intact.",
+    "code": "Use preserved initial Docker image and the project compose deployment. Restore matching code archive before future builds.",
+    "data": "Do not restore entire marketing state after live publications; retained clips and historical jobs are safe to keep."
+  },
+  "cost": {
+    "reserved_usd": 1.25,
+    "actual_usd": null,
+    "note": "Conservative voice reservation across pilot attempts; provider invoice not reconciled. No LLM script purchase."
+  },
+  "limitations": [
+    "60 remaining tutorial recordings inventoried but not visually curated or enabled.",
+    "Third-party TTS/publication failures remain possible; existing bounded recovery and review gates retained.",
+    "Final pilot retained for review; no extra social post requested or created."
+  ]
+}

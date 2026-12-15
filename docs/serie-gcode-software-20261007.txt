@@ -1,0 +1,74 @@
+GCODE — SERIE DE SOFTWARE Y PRUEBA DE FÁBRICA
+Cierre de esta ejecución: 7 de octubre de 2026, America/Santo_Domingo.
+
+ENTREGA REAL
+- Galería local: salida/gcode-software-ejemplos/index.html.
+- Prueba prioritaria de fábrica y cinco voces: salida/gcode-fabrica/index.html, abierta y verificada en Brave.
+- Fábrica: gcode-fabrica-automatizada-ejemplo-voz.mp4, 34.8 s, 1080x1920, 30 fps, H.264 + AAC. Ocho escenas: llegada, mensajes cruzados, conexión de áreas, materiales, aprobación, producción, despacho y cierre. Caso simulado visible; sin cliente real, resultados prometidos ni precios inventados.
+- Voz Charon de referencia; cinco MP3 separados con el mismo texto: Charon, Puck, Orus, Kore y Sulafat. Duraciones 11.18–12.46 s. Generador realmente ejecutado: google/gemini-3-1-flash-tts vía conexión KIE existente. No se cambió la voz predeterminada del Studio.
+
+ESTADO EN PRODUCCIÓN
+Marca gcode actualizada con servicios comprobados en https://gcoderd.com (apps, sistemas empresariales y web). Se conservaron colores y contacto. Campaña borrador: 090c8bf7-7f1d-4909-bddc-75797a72dc42, GCODE · Software para tu empresa.
+Apps: job_b0b0a95b-cb3f-41af-8836-f83e86b9e47b, 32.1 s.
+ERP: job_b500d577-b681-46cb-b531-6440ea25967c, 32.67 s.
+Web: job_9f17d52c-f6f0-4fad-93a2-7d4fb63bb487, 30.7 s.
+Los tres succeeded; revisión editorial pending. Calidad técnica y reglas de contenido passed. Se verificaron seis enlaces de video/portada con HTTP 200, marca gcode, campaña correcta y scheduled_at null. Evidencia: salida/gcode-software-ejemplos/production-verification.json.
+El proyecto genérico de automatización también quedó guardado como guion, pero el usuario pidió reemplazar su enfoque por una fábrica concreta; el nuevo ejemplo de fábrica y su casting se conservan LOCALMENTE para elegir dirección/voz.
+
+INCIDENCIA CORREGIDA
+La voz larga de apps repetía su última frase después de 11 s. Una transcripción local independiente lo confirmó. Se conservó la primera lectura completa hasta 10.7 s, terminada a 10.5 s; se recalcularon marcas con controles de contenido y se generó la versión 2 sin pedir otra voz. El trabajo original job_ec9f1b9b-3211-47bb-844f-0e509f0b0df3 quedó rejected con motivo y referencia a la versión nueva. No se borró el historial. Evidencia: salida/gcode-software-ejemplos/app-revision-evidence.json. Asset derivado: assets/gcode-app-detail-revisada.wav, almacenado también en app/assets y congelado dentro del trabajo.
+Limitación detectada: el control actual puede omitir una repetición de TTS que el primer ASR no transcriba. La verificación adicional resolvió este ejemplo; no se presenta como detector universal ya implementado.
+
+VERIFICACIONES
+- 21 pruebas Node de guiones, estilos, captions, trabajos y aislamiento/idempotencia.
+- 13 pruebas Python de alineación: alias ortográfico exacto GeCode, controles de cifras, negaciones y marcas.
+- Comprobación dentro del contenedor: los cuatro storyboards de software validan y la serie sigue draft. Los tests se ejecutaron localmente; están excluidos de la imagen Docker.
+- Revisión visual de los cuadros de apps, ERP, web y ocho momentos de fábrica; se corrigió un letrero tapado, el ancho de un rótulo y la salida del camión fuera del cuadro.
+- Fábrica: quality passed, cero avisos de texto fuera del cuadro, silencio prolongado o cuadros negros; cero eventos de congelación de al menos 1 s; medición integrada -14.10 LUFS y pico verdadero -1.89 dBTP.
+- Browser readyState 4 para video y las cinco muestras. Transcripciones independientes de las muestras guardadas en voces/verification.json; diferencias menores en Puck/Orus requieren elección de oído, no se afirman como errores de locución confirmados. No se simuló revisión auditiva humana.
+
+CÓDIGO
+Producción recibió las composiciones software_story de app/ERP/web/automation en media-scenes.js, validación, software-series.mjs y alias de GCODE en alinear.py.
+Última imagen previa al ajuste de alineación: gcode-studio:before-20261008T033459Z. Imagen previa a toda la incorporación: gcode-studio:before-20261008T032453Z. Se usó deploy/update-code.sh, con respaldo y verificación de salud.
+Solo local por ahora: factoryStory en media-scenes.js, factory_scene en validar.mjs, efectos de fábrica en studio.html, factory-story.mjs, factory-story.test.mjs y casting-gcode.mjs. El usuario solicitó esta última prueba local antes de decidir.
+
+COSTES Y LÍMITES
+Se conservaron presupuestos publicitarios y límite diario global del servidor. Las voces de los tres ejemplos originales reservaron USD 1.50. El render corregido reutilizó audios. Los ejemplos/casting locales llevan registros en el presupuesto local. Las reservas son conservadoras y NO representan una factura confirmada. En el casting se corrigió un parámetro de estilo rechazado con código 422; esas cinco solicitudes no devolvieron taskId y no se presentan como generaciones exitosas. Las cinco muestras entregadas sí se generaron y descargaron correctamente.
+
+SIGUIENTE ETAPA (NO EJECUTADA)
+Horario deseado: lunes, miércoles y viernes 10:30, America/Santo_Domingo, Instagram/Facebook/TikTok. software-series.mjs contiene configuración draft y selector de temas que evita los dos últimos de la misma serie; está probado pero NO conectado a cron ni n8n. No se ha publicado ningún ejemplo ni cambiado el calendario automático de ComandPOS.
+Después de elegir estilo/voz, conectar una serie independiente con generación de variaciones, slots idempotentes fecha/serie/destino e historial por marca. No limitar la futura serie a repetir estos cuatro guiones de prueba.
+
+REFERENCIAS
+Servicios: https://gcoderd.com
+Voces Gemini documentadas: https://ai.google.dev/gemini-api/docs/speech-generation
+
+AJUSTE LOCAL — 8 OCT 2026
+Fábrica v2: salida/gcode-fabrica-v2/gcode-fabrica-automatizada-ejemplo-voz.mp4, 33.87 s. Entrada de voz en 0 en todas las escenas; reloj de movimiento detenido hasta la primera palabra alineada. Acciones y efectos de pedido/materiales/aprobación/aviso a ventas se disparan con marcas de palabras, no tiempos independientes. Icono vectorial de WhatsApp y contacto de marca agrupados en cierre. Se conservó el video anterior y se actualizaron las dos galerías locales. Sin despliegue ni publicación. Nueve pruebas de guion/sincronización/subtítulos aprobadas; control técnico passed sin avisos; ocho voces reutilizadas con --solo-cache, sin nueva generación de voz.
+
+SERIE AUTOMÁTICA — 8 OCT 2026 (sustituye el estado de borrador anterior)
+Implementación: software-editorial.mjs contiene 12 casos ilustrativos acotados (tres por categoría). No es un generador ilimitado ni afirma integraciones o resultados de clientes. El selector excluye las dos categorías recientes y favorece escenarios menos utilizados; la elección se congela con el guion antes de producir. SoftwareAutomation reutiliza el motor de calendario, JobStore, versiones, revisión exacta y publicador existentes, con directorio de estado propio software-automation, marca gcode y campaña separada.
+Calendario autorizado: lunes, miércoles y viernes, producción 06:30 y publicación 10:30 RD, desde 9 octubre. Instagram, Facebook y TikTok. Modo automático con controles de calidad; edición manual, rechazo, comentarios abiertos o resultado incierto retienen el destino. No hay reenvío ciego ni compra repetida por una respuesta perdida. Límite por trabajo USD 2; límite global existente conservado. El reloj de n8n consulta ambos calendarios; pausar ComandPOS no pausa esta serie.
+Interfaz: Marketing → Operación y costes, sección GCODE. Activación/pausa, cambio a revisión manual, catálogo, estados, enlaces por destino, recuperación con caché o autorización de voces faltantes y preparación anticipada del próximo Reel. Preparar antes conserva la fecha futura de entrega. No publica inmediatamente.
+Primer despliegue: rollback gcode-studio:before-20261008T041941Z. Estado y credenciales preservados. El archivo automation-tick.cjs de n8n incorpora las incidencias de software; respaldo automation-tick.before-software-20261008.cjs. No se modificaron nodos ni horarios del workflow existente.
+Prueba real: job_a61dafba-730b-4e9e-a3ca-eb066a444191, caso fábrica-pedido, preparado anticipadamente para viernes 9. Ocho WAV importados al caché con control de nombres y sin sobrescribir; coincidencia de las ocho claves con perfil Charon verificada dentro del contenedor. No se importaron tareas de proveedor ni secretos.
+Verificaciones: 12 guiones válidos con locución en todas sus escenas y voz_inicio=0; 36 capturas de muestra y control geométrico de todas las escenas sin avisos. Inspección visual de las 12 composiciones. Suite global inicial: 229 aprobadas y tres bloqueadas por sandbox al abrir puerto; las tres se repitieron fuera de esa restricción y aprobaron. Se añaden pruebas de preparación anticipada y recuperación de respuesta perdida; resultado final se registra al cierre. No son pruebas de una publicación real en redes.
+
+CIERRE DE PRUEBAS DE CÓDIGO
+234 pruebas Node aprobadas, cero fallos. El ajuste posterior de reparto equilibrado entre categorías volvió a pasar las 16 pruebas de selección y serie. En una secuencia inicial se cubren las cuatro categorías antes de repetir y los 12 casos antes de reutilizarlos. Previsión si no se modifica el historial: 9-oct fábrica; 12-oct vendedores en ruta; 14-oct ventas y existencias; 16-oct cotizaciones web. Solo el episodio del 9 está preparado anticipadamente; los demás se producirán en su fecha.
+
+CIERRE VERIFICADO EN PRODUCCIÓN — 8 OCT 2026, 00:31 RD
+Despliegue final saludable; retorno gcode-studio:before-20261008T042910Z (el retorno anterior conserva la versión previa a la serie). Primer Reel succeeded, 33.868 s, 1080x1920, calidad técnica passed sin avisos, control creativo passed. Se inspeccionaron portada y cierre del archivo real: fábrica visible, GCODE, WhatsApp y número legibles. El navegador autenticado cargó los metadatos de video desde Studio.
+El slot gcode-software:2026-10-09 está scheduled con tres entregas separadas: Instagram, Facebook y TikTok, todas 2026-10-09T14:30:00Z = viernes 9 a las 10:30 RD. Esto verifica programación; no se afirma publicación efectiva antes del horario ni se fabrican enlaces públicos. La política de aprobación es automática por autorización del propietario, no una revisión humana ficticia.
+n8n consultó automáticamente ambos calendarios a las 00:25; conexiones de las tres cuentas comprobadas en modo check. El ciclo de las 00:20 encontró el reinicio del despliegue y falló; la consulta posterior se recuperó. Ningún horario de publicación de ComandPOS se cambió. La reconciliación posterior confirmó las tres entregas futuras y su estado visible en Marketing → Operación y costes.
+Coste incremental de voz registrado para este trabajo: USD 0 reservados; ocho audios existentes reutilizados. No se presenta como coste total de infraestructura ni factura general. Cada futura pieza conserva techo USD 2 y presupuesto global existente.
+Evidencia local: salida/software-series-production/browser-verification.json, cover.jpg, cierre.jpg y fabrica-viernes.mp4. Pruebas de selección/rotación después del ajuste final: 16/16; suite completa anterior al último ajuste del selector: 234/234. Las restantes historias se producen en su fecha y deben superar los mismos controles; no se afirma haber renderizado con voz las 12 historias.
+Acceso: https://studio.gcoderd.com/marketing.html#operations
+Video privado: https://studio.gcoderd.com/api/centro/jobs/job_a61dafba-730b-4e9e-a3ca-eb066a444191/artifacts/video
+
+PUBLICACIÓN ADELANTADA POR PETICIÓN DEL PROPIETARIO — 8 OCT 2026
+El propietario pidió enviar el ejemplo ahora a las tres plataformas. Se cancelaron las tres entregas del viernes y se reprogramaron las mismas piezas, conservando archivo y texto, con aprobación de la nueva fecha. No se generó otro video. Confirmación real de proveedor registrada en Studio:
+Instagram: https://www.instagram.com/reel/DeOw5tiiqTj/ — 2026-10-08T10:54:18Z.
+Facebook: https://facebook.com/1417752713885833 — 2026-10-08T10:53:15.505Z.
+TikTok: https://tiktok.com/@g.code.rd/video/7694248381824191765 — 2026-10-08T10:59:10.020Z.
+TikTok permaneció sending antes de entregar enlace; se consultó el mismo recibo, sin volver a crear una publicación. Comprobadas tres entregas publicadas y tres antiguas canceladas. El episodio del viernes fue adelantado y no se repetirá ese día. El calendario recurrente permanece activo.

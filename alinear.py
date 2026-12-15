@@ -2,13 +2,21 @@
 import json, sys, unicodedata, difflib, re
 from collections import Counter
 
-ALIGNMENT_VERSION = 4
+ALIGNMENT_VERSION = 6
 
 def numeric_signature(text):
     # Unambiguous small identifiers only; do not interpret prices or compound amounts.
     digits = dict(zip('cero uno dos tres cuatro cinco seis siete ocho nueve diez'.split(), map(str, range(11))))
     text = re.sub(r'\b(mesa|pedido|comanda|paso)\s+(' + '|'.join(digits) + r')\b',
                   lambda m: m.group(1) + ' ' + digits[m.group(2).lower()], text, flags=re.I)
+    # Tutorial quantities: Whisper may write 'movemos 2, no las 4'.
+    # Restrict this equivalence to explicit counting phrases, never prices/compound amounts.
+    small = '|'.join(digits)
+    tail = r'(?!\s*(?:mil|millones?|cientos?|pesos?|d[oó]lares?|euros?|por\s+ciento|coma|punto)\b)'
+    text = re.sub(r'\b(movemos|separamos|seleccionamos|no las|no los)\s+(' + small + r')\b' + tail,
+                  lambda m: m.group(1) + ' ' + digits[m.group(2).lower()], text, flags=re.I)
+    text = re.sub(r'\b(' + small + r')(?=\s+(?:bebidas|productos|unidades|art[ií]culos)\b)',
+                  lambda m: digits[m.group(1).lower()], text, flags=re.I)
     return re.findall(r'\d+(?:[.,]\d+)*', text)
 
 def verify_meaning(text, segments):
@@ -25,6 +33,8 @@ def verify_meaning(text, segments):
     # Whisper sometimes spells the same spoken name with English "command".
     # This exact lexical alias is not a fuzzy match ("Command Pass" stays blocked).
     brand_heard = re.sub(r'\bcommand[\s-]*pos\b', 'ComandPOS', heard, flags=re.I)
+    # Spanish letter G is spoken 'ge'; accept this exact spelling, not fuzzy brands.
+    brand_heard = re.sub(r'\bge[\s-]*code\b', 'GCODE', brand_heard, flags=re.I)
     for name in ['comandpos', 'gcode']:
         if name in norm(text) and name not in norm(brand_heard):
             raise ValueError('Revisión de voz: confirma la pronunciación del nombre de la marca.')

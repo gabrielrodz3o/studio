@@ -9,11 +9,16 @@ export function contentRecord(script,job={}){
 }
 // Includes direct API/editor jobs, without approving them or creating calendar pieces.
 export async function jobContentHistory(root){const dir=join(root,'.studio-state/jobs'),out=[];for(const name of await readdir(dir).catch(e=>{if(e.code==='ENOENT')return [];throw e})){if(!/^job_[a-f0-9-]{36}$/.test(name))continue;try{const job=JSON.parse(await readFile(join(dir,name,'job.json')));if(!['succeeded','queued','running'].includes(job.status))continue;const script=JSON.parse(await readFile(join(dir,name,'script.json')));out.push(contentRecord(script,job))}catch(e){if(e.code!=='ENOENT')throw e}}return out}
+// The renderer always adds this reminder. Keep it in the release audit.
+const labelReminder='Revisar los rótulos dentro de la ilustración generada antes de aprobar.';
 export function qualityDecision(job){
  const q=job.artifact?.quality,creative=job.artifact?.creative_quality;
  const reasons=[];
  if(job.kind==='video'&&!q)reasons.push('Falta el informe técnico del video');
- if(q&&(q.passed===false||(!q.status&&q.passed!==true)||['review','failed','blocked'].includes(q.status)||(q.warnings||[]).length))reasons.push('El control técnico requiere revisión: '+(q.warnings||[]).join('; '));
+ const reminderOnly=job.brand_id==='gcode'&&job.kind==='historia_social'&&
+  q?.status==='passed'&&creative?.status==='passed'&&!creative.issues?.length&&
+  q.warnings?.length===1&&q.warnings[0]===labelReminder;
+ if(q&&(q.passed===false||(!q.status&&q.passed!==true)||['review','failed','blocked'].includes(q.status)||(q.warnings?.length&&!reminderOnly)))reasons.push('El control técnico requiere revisión: '+(q.warnings||[]).join('; '));
  if(creative?.status==='blocked')reasons.push(...creative.issues);
  return {allowed:reasons.length===0,reasons};
 }

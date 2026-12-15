@@ -1,3 +1,5 @@
+import {SHARED_START,selectProgram,programScript} from './content-program.mjs';
+import {loadTutorials,chooseTutorial} from './tutorials.mjs';
 import {teachingKey,jobContentHistory,topicFamily} from './content-policy.mjs';
 import {videoEvidence} from './editorial-video.mjs';
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
@@ -11,6 +13,7 @@ export function chooseFeed(catalog,day,history=[],holiday=null,{video=false}={})
  const recent=history.filter(h=>h.date<=day&&!h.story).map(h=>({...h,type:h.type==='social_proof'?'product_demo':h.type})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const lines=recent.filter(h=>catalog.some(c=>c.id===h.system_id)).slice(0,20);
  if(video)catalog=catalog.map(s=>({...s,topics:s.topics.filter(t=>videoEvidence[t.asset])})).filter(s=>s.topics.some(t=>t.tipo==='educativo'));
+ if(video){const fresh=catalog.map(s=>({...s,topics:s.topics.filter(t=>!recent.some(h=>age(day,h.date)<7&&(h.topic===t.id||h.teaching_key===teachingKey(t.consejos)||norm(h.title)===norm(t.titulo))))})).filter(s=>s.topics.some(t=>t.tipo==='educativo'));if(!fresh.length)throw Error('Temas de video agotados: no repetir dentro de siete días');catalog=fresh;}
  const system=[...catalog].sort((a,b)=>((lines.length+1)*b.weight/100-lines.filter(h=>h.system_id===b.id).length)-((lines.length+1)*a.weight/100-lines.filter(h=>h.system_id===a.id).length))[0];
  const types=recent.filter(h=>editorialWeights[h.type]).slice(0,10);
  const type=holiday&&!video?'dia_festivo':video?'educativo':Object.keys(editorialWeights).sort((a,b)=>((types.length+1)*editorialWeights[b]/100-types.filter(h=>h.type===b).length)-((types.length+1)*editorialWeights[a]/100-types.filter(h=>h.type===a).length))[0];
@@ -40,18 +43,20 @@ export class EditorialCalendar{
  async init(){this.catalog=await json(join(this.root,'editorial/feed-catalog.json'));this.stories=await json(join(this.root,'editorial/story-catalog.json'));return this}
  async holidays(year){const dir=join(this.root,'.studio-state/editorial'),file=join(dir,'holidays-'+year+'.json');let cached;try{cached=await json(file)}catch(e){if(e.code!=='ENOENT')throw e}if(cached&&Date.now()-Date.parse(cached.checked_at)<7*86400000)return cached;
  try{const source='https://date.nager.at/api/v3/PublicHolidays/'+year+'/DO',r=await this.fetcher(source,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const days=await r.json();if(!Array.isArray(days)||!days.length||days.some(h=>!new RegExp('^'+year+'-\\d{2}-\\d{2}$').test(h.date)||typeof h.localName!=='string'||h.countryCode!=='DO'))throw Error('Calendario externo inválido');const value={checked_at:new Date().toISOString(),source,days};await mkdir(dir,{recursive:true});const temp=file+'.'+randomUUID();await writeFile(temp,JSON.stringify(value));await rename(temp,file);return value}catch(e){if(cached)return {...cached,warning:'Feriados con caché anterior: '+e.message};return {days:[],warning:'No se pudieron comprobar los feriados: '+e.message}}}
- async plan(slot,slots,marketing){let legacy=[];try{legacy=await json(join(this.root,'.studio-state/editorial/legacy-history.json'))}catch(e){if(e.code!=='ENOENT')throw e}
+ async plan(slot,slots,marketing){if(slot.date>=SHARED_START)return selectProgram(slot,slots,'comandpos',marketing);let legacy=[];try{legacy=await json(join(this.root,'.studio-state/editorial/legacy-history.json'))}catch(e){if(e.code!=='ENOENT')throw e}
  const current=slots.filter(s=>s.id!==slot.id&&s.editorial).map(s=>s.editorial);
  // Imported receipts contribute history only, never approvals or scheduled deliveries.
  const known=new Set(legacy.map(h=>h.post_id));const published=marketing.deliveries.filter(d=>d.brand_id==='comandpos'&&d.channel==='instagram'&&d.status==='published'&&!known.has(d.post_id)).map(d=>({date:String(d.published_at||d.at).slice(0,10),title:String(d.caption||'').split('\n')[0]}));
  const jobHistory=(await jobContentHistory(this.root)).filter(h=>h.brand_id==='comandpos'&&h.status!=='rejected');
  const history=[...legacy,...published,...current,...jobHistory];
  if(slot.hour){const theme=slots.find(s=>s.date===slot.date&&s.key==='video'&&s.editorial)?.editorial||slots.find(s=>s.date===slot.date&&s.key==='feed'&&s.editorial)?.editorial;return chooseStory(this.stories,slot.date,slot.hour,history,{theme})}
+ if(slot.kind==='video'){const tutorial=chooseTutorial(await loadTutorials(this.root),slot.date,history);if(tutorial)return tutorial;}
  const cal=await this.holidays(slot.date.slice(0,4)),holiday=cal.days.find(h=>h.date===slot.date);
  return {...chooseFeed(this.catalog,slot.date,history,holiday?{...holiday,source:cal.source}:null,{video:slot.kind==='video'}),...(cal.warning?{warning:cal.warning}:{})};
  }
 }
 export function editorialScript(plan,kind,key){
+ if(plan.studio_v2)return programScript(plan,kind,key);
  const caption=[plan.title,plan.humor?'Expectativa: '+plan.humor.expectativa+'\nRealidad: '+plan.humor.realidad:plan.story?plan.body:plan.points.map((p,i)=>(i+1)+'. '+p).join('\n'),plan.commercial?(plan.asset&&plan.asset!=='none'?'Captura del sistema; datos de ejemplo. Disponibilidad según plan y configuración.':'Disponibilidad según plan y configuración.'):null,plan.cta+(plan.commercial?' · WhatsApp +1 849 540 6093':'')].filter(Boolean).join('\n\n')+(plan.story?'':'\n\n#ComandPOS #RestaurantesRD '+(plan.system_id===2?'#FacturacionElectronicaRD':plan.system_id===5?'#GestionDeRestaurantes':/cocina|comanda|pedido/i.test(plan.title)?'#ComandasDigitales':'#GestionDeRestaurantes')+' #NegociosRD');
  const claims=[{id:'editorial-source',text:plan.body,source:plan.source}];
  const slides=kind==='carrusel'?[{titulo:plan.title,texto:plan.points[0]},{titulo:plan.humor?'Lo que esperabas':'En la práctica',texto:plan.humor?.expectativa||plan.points[1]},{titulo:plan.humor?'Lo que pasó':'Antes de continuar',texto:plan.humor?.realidad||plan.points[2]||plan.points[0]},{titulo:plan.cta,texto:plan.commercial?'Explora las funciones según tu plan y configuración.':'Una guía para revisar con tu equipo.'}].map(p=>({...p,claim_ids:['editorial-source']})):[];

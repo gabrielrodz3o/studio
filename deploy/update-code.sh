@@ -9,9 +9,9 @@ check_queue() {
 python3 - <<'PY'
 import json
 from pathlib import Path
-calendar=Path('data/state/automation/state.json')
-if calendar.exists() and any(s.get('status')=='requesting' for s in json.loads(calendar.read_text()).get('slots',[])):
- raise SystemExit('Calendar generation active; deploy after it finishes.')
+for calendar in [Path('data/state/automation/state.json'),Path('data/state/software-automation/state.json')]:
+ if calendar.exists() and any(s.get('status')=='requesting' for s in json.loads(calendar.read_text()).get('slots',[])):
+  raise SystemExit('Calendar generation active; deploy after it finishes.')
 for p in Path('data/state/image-lines/jobs').glob('img_*/job.json'):
  if json.loads(p.read_text()).get('status') in ('queued','requesting','composing'):
   raise SystemExit('Image generation active; deploy after it finishes.')

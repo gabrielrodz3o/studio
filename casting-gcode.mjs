@@ -1,0 +1,8 @@
+// Explicit local audition: same text, model and direction for five voice presets.
+import {voz,perfil} from './voz.mjs';import {mkdir,writeFile} from 'node:fs/promises';import {execFile} from 'node:child_process';import {promisify} from 'node:util';import {join} from 'node:path';
+const run=promisify(execFile),dir=join(process.cwd(),'salida','gcode-fabrica'),out=join(dir,'voces');await mkdir(out,{recursive:true});
+const text='Imagina tu fábrica con menos tareas repetidas. Entra un pedido, el equipo recibe la orden y tú ves el avance. Diseñemos una solución a medida para tu empresa.';
+const base=await perfil();const profiles=['Charon','Puck','Orus','Kore','Sulafat'];const results=[];
+for(const [i,name] of profiles.entries()){
+ try{const profile={...base,voice_name:name,style:base.style,pace:'Natural',audio_profile:'Voz en español latinoamericano natural, cercana y profesional. Energía ágil sin gritar.',sample_context:'Lee exactamente el texto una sola vez en español latinoamericano claro, con un toque dominicano ligero. Conversación entre profesionales. No añadas frases, no repitas oraciones, sin música ni efectos, sin anunciar el título.'};const v=await voz(text,profile);const filename=String(i+1).padStart(2,'0')+'-'+name+'.mp3';await run('ffmpeg',['-v','error','-y','-i',v.archivo,'-b:a','192k',join(out,filename)]);results.push({voice:name,model:profile.model,text,profile,filename,duration:v.dur,voice_id:v.id,status:'generated'});console.log(name+' listo, '+v.dur.toFixed(2)+'s')}catch(e){results.push({voice:name,status:'failed',error:e.message});console.log(name+': '+e.message)}await writeFile(join(out,'manifest.json'),JSON.stringify(results,null,2));}
+if(results.some(x=>x.status!=='generated'))process.exitCode=1;

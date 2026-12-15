@@ -1,3 +1,5 @@
+import {loadTutorials,saveTutorials} from './tutorials.mjs'
+import {SoftwareAutomation} from './software-automation.mjs'
 import {DgiiAutomation} from './dgii-automation.mjs'
 import {ImageLines} from './image-lines.mjs'
 import {AdsStore} from './ads/store.mjs'
@@ -37,7 +39,10 @@ const state = resolve(root,'.studio-state')
 await mkdir(state,{recursive:true,mode:0o700})
 const origin=process.env.STUDIO_ORIGIN||`http://127.0.0.1:${port}`
 const access=await new Access(state,{origin,enabled:process.env.STUDIO_REQUIRE_LOGIN!=='0'}).init()
+import {reporting} from './weekly-insights.mjs';
+import {storyInsights} from './story-insights.mjs';
 const marketing=await new Marketing(root).init()
+const collectStories=storyInsights(marketing,state);
 const versions=new Versions(root)
 const creative=new Creative(root)
 async function createPiece(input,key,actor){
@@ -45,10 +50,10 @@ async function createPiece(input,key,actor){
  if(input.produce!=null&&typeof input.produce!=='boolean')throw problem(422,'produce debe ser booleano')
  if(input.aspect!=null&&!['vertical','horizontal','square','portrait'].includes(input.aspect))throw problem(422,'Formato de salida inválido')
  if(input.produce&&input.kind==='video'&&input.allow_paid_voice!==true)throw problem(422,'Autoriza la generación de voz para producir el video')
- const result=actor==='automation'&&input.editorial&&input.kind!=='video'?{id:createHash('sha256').update(key).digest('hex'),kind:input.kind,campaign_id:input.campaign_id,concept_id:input.editorial.topic,script:editorialScript(input.editorial,input.kind,key),caption:editorialScript(input.editorial,input.kind,key).caption,selection:{topic:input.editorial.title},warnings:['Contenido editorial migrado: revisar hechos, imagen y texto antes de aprobar.']}:await creative.create(input,key,actor)
- if(!imageLines.settings.rotation_enabled&&actor==='automation'&&input.editorial&&input.kind!=='video')result.script=await prepareEditorialPhoto(result.script,root,photos,key)
- if(!imageLines.settings.rotation_enabled&&actor==='automation'&&result.script.editorial?.story)result.script=await imageLines.prepareStory(result.script)
- if(input.kind!=='video'&&input.produce){try{result.script=await imageLines.preparePiece(result.script,key,actor)}catch(e){if(actor==='automation'||e.code!=='WAITING_RESOURCE')throw e;await imageLines.running;result.script=await imageLines.preparePiece(result.script,key,actor)}result.caption=result.script.caption;}
+ const result=input.editorial?.studio_v2?{id:createHash('sha256').update(key).digest('hex'),kind:input.kind,campaign_id:input.campaign_id,concept_id:input.editorial.topic,script:editorialScript(input.editorial,input.kind,key),caption:editorialScript(input.editorial,input.kind,key).caption,selection:{topic:input.editorial.title},warnings:[]}:actor==='automation'&&input.editorial&&input.kind!=='video'?{id:createHash('sha256').update(key).digest('hex'),kind:input.kind,campaign_id:input.campaign_id,concept_id:input.editorial.topic,script:editorialScript(input.editorial,input.kind,key),caption:editorialScript(input.editorial,input.kind,key).caption,selection:{topic:input.editorial.title},warnings:['Contenido editorial migrado: revisar hechos, imagen y texto antes de aprobar.']}:await creative.create(input,key,actor)
+ if(!input.editorial?.studio_v2&&!input.editorial?.weekly_feed&&!imageLines.settings.rotation_enabled&&actor==='automation'&&input.editorial&&input.kind!=='video')result.script=await prepareEditorialPhoto(result.script,root,photos,key)
+ if(!input.editorial?.studio_v2&&!imageLines.settings.rotation_enabled&&actor==='automation'&&result.script.editorial?.story)result.script=await imageLines.prepareStory(result.script)
+ if((!input.editorial?.studio_v2||result.script.brand_id==='gcode')&&input.kind!=='video'&&input.produce){try{result.script=await imageLines.preparePiece(result.script,key,actor)}catch(e){if(actor==='automation'||e.code!=='WAITING_RESOURCE')throw e;await imageLines.running;result.script=await imageLines.preparePiece(result.script,key,actor)}result.caption=result.script.caption;}
  await versions.save(result.kind,result.script,actor)
  if(!input.produce)return result
  const request={...(input.budget_group?{budget_group:input.budget_group}:{}),brand_id:input.brand_id||'comandpos',kind:result.kind,script:result.script,creative_id:result.id,concept_id:result.concept_id,caption:result.caption,...(result.campaign_id?{campaign_id:result.campaign_id}:{}),...(result.kind==='video'?{voice:true,subtitles:true,allow_paid_voice:true,aspect:input.aspect||'vertical',max_budget_usd:2}:{})}
@@ -82,6 +87,9 @@ const ads=await new AdsStore(root,{brands:()=>marketing.data.brands,capture:asyn
 const imageLines=await new ImageLines(root,{marketing,budget:creative.budget}).init();
 const batches=await new Batches(root,{produce:createPiece,budget:creative.budget,store,linkJob:async(pieceId,jobId,actor)=>{const p=marketing.data.pieces.find(p=>p.id===pieceId);if(!p)throw problem(404,'Pieza no encontrada');await marketing.savePiece({...p,job_id:jobId},actor,store)}}).init();
 const automation=await new Automation(root,{marketing,store,produce:createPiece,editorial:await new EditorialCalendar(root).init()}).init();
+const software=await new SoftwareAutomation(root,{marketing,store,versions,prepareVisual:(s,key)=>imageLines.preparePiece(s,key,'software-automation')}).init();
+const automationSnapshot=()=>({...automation.snapshot(),software:software.snapshot()});
+const kickCalendars=opts=>{const result={...automation.kick(opts),software:software.kick(opts)};collectStories().catch(()=>console.warn('No se pudieron actualizar las métricas de historias'));return result};
 const dgii=await new DgiiAutomation(root,{marketing,store,versions,prepareVisual:(s,key)=>imageLines.preparePiece(s,key,'dgii-automation')}).init();automation.dgii=dgii;
 const mime={'.gz':'application/gzip','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.ttf':'font/ttf','.mp3':'audio/mpeg','.wav':'audio/wav','.mp4':'video/mp4'}
 const digest=x=>createHash('sha256').update(x).digest()
@@ -129,17 +137,22 @@ const server=createServer(async(req,res)=>{
       if(!authorizeApi(req.headers.authorization,path,req.method,token,apiClients))return json(401,{error:'Se requiere una clave de API válida'})
       if(req.headers.origin)throw problem(403,'La API de integración no acepta solicitudes de navegador; usa el editor')
       if(path==='/api/v1/ads'||path.startsWith('/api/v1/ads/')){const principal=adsPrincipal(req.headers.authorization,apiClients);if(!principal)throw problem(403,'Configura una clave Ads específica');return json(200,await adsRoute(ads,{path:path.slice('/api/v1/ads'.length),method:req.method,input:req.method==='POST'?await body(req):{},actor:principal}))}
-      if(path==='/api/v1/automation'&&req.method==='GET')return json(200,automation.snapshot());
-      if(path==='/api/v1/automation/tick'&&req.method==='POST'){const d=await body(req);return json(202,automation.kick({generate:d.generate!==false}))}
+      if(path==='/api/v1/automation'&&req.method==='GET')return json(200,automationSnapshot());
+      if(path==='/api/v1/automation/tick'&&req.method==='POST'){const d=await body(req);return json(202,kickCalendars({generate:d.generate!==false}))}
+      if(path==='/api/v1/automation/software/prepare'&&req.method==='POST')return json(202,await software.prepareNext('n8n-software-owner-request'));
+      if(path==='/api/v1/automation/software/config'&&req.method==='POST')return json(200,await software.configure(await body(req),'n8n-software-owner-request'));
       if(path==='/api/v1/automation/config'&&req.method==='POST')return json(200,await automation.configure(await body(req),'n8n-automation'));
       if(path==='/api/v1/automation/video-now'&&req.method==='POST'){const result=await automation.requestVideoNow(await body(req),'n8n-owner-request');return json(202,{...result,...automation.kick({generate:true})})}
       if(path==='/api/v1/automation/recover'&&req.method==='POST'){const d=await body(req);return json(202,await automation.recover(d.id,{allowPaid:d.allow_paid===true}))}
       if(path==='/api/v1/publications/import'&&req.method==='POST')return json(200,await marketing.importPublication(await body(req),'n8n',store))
       const deliveryCheck=/^\/api\/v1\/deliveries\/([a-f0-9-]{36})\/verify$/.exec(path);if(deliveryCheck&&req.method==='GET')return json(200,marketing.validateDelivery(deliveryCheck[1],store))
+      if(path==='/api/v1/assets'&&req.method==='POST'){const d=await body(req,85000000);return json(201,await marketing.upload(d,Buffer.from(d.base64||'','base64'),'api-tutorial-import'))}
+      if(path==='/api/v1/tutorials'&&req.method==='GET')return json(200,await loadTutorials(root));
+      if(path==='/api/v1/tutorials'&&req.method==='POST')return json(200,await saveTutorials(root,await body(req),marketing.data.assets,'api-tutorial-curation'));
       if(path==='/api/v1/marketing'&&req.method==='GET')return json(200,marketing.snapshot())
       if(path==='/api/v1/deliveries/claim'&&req.method==='POST')return json(200,await marketing.claim(await body(req),'n8n',store))
       if(path==='/api/v1/deliveries/result'&&req.method==='POST')return json(200,await marketing.result(await body(req),'n8n'))
-      if(path==='/api/v1/metrics'&&req.method==='POST')return json(200,await marketing.addMetrics(await body(req),'n8n'))
+      if(path==='/api/v1/metrics'&&req.method==='POST'){const input=await body(req);return json(200,input.type==='commercial_summary'?await commercial(state,input):await marketing.addMetrics(input,'n8n'))}
       if(req.method==='POST'&&/^\/api\/v1\/photos\/photo_[a-f0-9-]{36}\/retry$/.test(path))return json(202,await photos.retry(path.split('/').at(-2)))
       if(req.method==='POST'&&path==='/api/v1/photos')return json(202,await photos.start(await body(req),req.headers['idempotency-key'],'n8n'))
       if(req.method==='GET'&&/^\/api\/v1\/photos\/photo_[a-f0-9-]{36}$/.test(path))return json(200,await photos.status(path.split('/').at(-1)))
@@ -169,13 +182,16 @@ const server=createServer(async(req,res)=>{
     if(path==='/auth/account'&&req.method==='POST'){access.sameOrigin(req);return json(200,await access.change(actor,await body(req)))}
     if(path==='/api/ads'||path.startsWith('/api/ads/')){if(req.method!=='GET')access.sameOrigin(req);return json(200,await adsRoute(ads,{path:path.slice('/api/ads'.length),method:req.method,input:req.method==='POST'?await body(req):{},actor}))}
     const handoff=/^\/api\/handoff\/(job_[a-f0-9-]{36})$/.exec(path);if(handoff&&req.method==='GET'){store.get(handoff[1]);res.setHeader('Content-Disposition','attachment; filename="gcode-project.tar.gz"');return await sendFile(req,res,join(store.dir,handoff[1],'handoff.tar.gz'))}
-    if(path==='/api/automation'&&req.method==='GET')return json(200,automation.snapshot());
+    if(path==='/api/automation/software'&&req.method==='GET')return json(200,software.snapshot());
+    if(path==='/api/automation'&&req.method==='GET')return json(200,automationSnapshot());
     if(path==='/api/batches'&&req.method==='GET')return json(200,{batches:batches.list(),quote:batchQuote});
     if(path==='/api/proposals'&&req.method==='GET'){const data=marketing.snapshot(),brand=marketing.brand(url.searchParams.get('brand')||'comandpos'),campaign=campaignContext(data,brand.id,url.searchParams.get('campaign'));return json(200,{proposals:proposals(data,brand,await creative.history(),campaign)})}
-    if(path==='/api/release-preview'&&req.method==='GET'){const id=url.searchParams.get('piece_id'),p=marketing.data.pieces.find(p=>p.id===id);return json(200,{...marketing.releasePreview(id,store),automatic_schedule:!!p?.automation_slot&&automation.data.config.enabled&&p.campaign_id===automation.data.config.campaign_id})}
+    if(path==='/api/release-preview'&&req.method==='GET'){const id=url.searchParams.get('piece_id'),p=marketing.data.pieces.find(p=>p.id===id);return json(200,{...marketing.releasePreview(id,store),automatic_schedule:!!p?.automation_slot&&[automation,software].some(a=>a.data.config.enabled&&p.campaign_id===a.data.config.campaign_id)})}
     if(path==='/api/image-lines'&&req.method==='GET')return json(200,imageLines.snapshot());
     const imageJob=/^\/api\/image-lines\/jobs\/(img_[a-f0-9-]{36})$/.exec(path);if(imageJob&&req.method==='GET')return json(200,imageLines.get(imageJob[1]));
-    if(path==='/api/marketing'&&req.method==='GET')return json(200,marketing.snapshot())
+    if(path==='/api/marketing'&&req.method==='GET')return json(200,{...marketing.snapshot(),report:reporting(marketing.data,[automation.data,software.data])})
+    if(path==='/api/executive'&&req.method==='GET'){access.require(req,['admin']);let rows=null;try{rows=ads.snapshot(actor).metrics}catch(e){if(e.status!==403&&e.statusCode!==403)throw e}return json(200,await executive(marketing.data,[automation.data,software.data],state,rows))}
+    if(path==='/api/marketing/report'&&req.method==='GET')return json(200,reporting(marketing.data,[automation.data,software.data]))
     const resource=/^\/api\/library\/([a-f0-9-]{36})$/.exec(path)
     if(resource&&['GET','HEAD'].includes(req.method))return await sendFile(req,res,marketing.asset(resource[1]).path)
     if(path==='/api/creative/issues'&&req.method==='GET'){access.require(req,['admin','editor']);return json(200,{issues:await creative.issues()})}
@@ -191,6 +207,7 @@ const server=createServer(async(req,res)=>{
     if(path==='/api/version'&&req.method==='GET')return json(200,await versions.get(url.searchParams.get('kind'),url.searchParams.get('name'),url.searchParams.get('id')))
     if(req.method==='POST'){
       access.sameOrigin(req);access.require(req,['admin','editor'])
+      if(path==='/api/image-lines/dgii-line'){access.require(req,['admin']);return json(200,await imageLines.configureDgiiLine(await body(req),actor.username))}
       if(path==='/api/image-lines/dgii-cover'){access.require(req,['admin']);return json(200,await imageLines.configureDgiiCover(await body(req),actor.username))}
       if(path==='/api/image-lines/rotation'){access.require(req,['admin']);return json(200,await imageLines.configureRotation(await body(req),actor.username))}
       if(path==='/api/image-lines/default'){access.require(req,['admin']);return json(200,await imageLines.setDefault((await body(req)).line_id,actor.username))}
@@ -199,14 +216,20 @@ const server=createServer(async(req,res)=>{
       if(path==='/api/image-lines/recompose')return json(200,await imageLines.recompose((await body(req)).id,actor.username));
       if(path==='/api/image-lines/recover')return json(200,await imageLines.recover((await body(req)).id));
       if(path==='/api/dgii/config'){access.require(req,['admin']);return json(200,await dgii.configure(await body(req),actor.username))}
+      if(path==='/api/dgii/edition'){access.require(req,['admin']);const result=await dgii.requestEdition(await body(req),actor.username);await dgii.tick(true);return json(202,result)}
+      if(path==='/api/dgii/edition-release'){access.require(req,['admin']);await dgii.releaseEdition(await body(req),actor.username);await dgii.tick(false);return json(200,dgii.snapshot())}
       if(path==='/api/dgii/today'){access.require(req,['admin']);const result=await dgii.requestToday(await body(req),actor.username);await dgii.tick(true);return json(202,result)}
       if(path==='/api/dgii/recover'){access.require(req,['admin']);return json(202,await dgii.recoverToday(actor.username))}
       if(path==='/api/dgii/release'){access.require(req,['admin']);await dgii.releaseToday(actor.username);await dgii.tick(false);return json(200,dgii.snapshot())}
+      if(path==='/api/automation/software/prepare'){access.require(req,['admin']);return json(202,await software.prepareNext(actor.username))}
+      if(path==='/api/automation/software/config'){access.require(req,['admin']);return json(200,await software.configure(await body(req),actor.username))}
+      if(path==='/api/automation/software/recover'){access.require(req,['admin']);const d=await body(req);return json(202,await software.recover(d.id,{allowPaid:d.allow_paid===true}))}
+      if(path==='/api/automation/software/resume'){access.require(req,['admin']);return json(202,await software.resume((await body(req)).id))}
       if(path==='/api/automation/config'){access.require(req,['admin']);return json(200,await automation.configure(await body(req),actor.username))}
       if(path==='/api/automation/resume')return json(202,await automation.resume((await body(req)).id));
       if(path==='/api/automation/story-refresh'){access.require(req,['admin']);return json(200,await automation.refreshStory(await body(req),actor.username))}
       if(path==='/api/automation/recover'){const d=await body(req);return json(202,await automation.recover(d.id,{allowPaid:d.allow_paid===true}))}
-      if(path==='/api/automation/tick'){access.require(req,['admin']);return json(202,automation.kick({generate:false}))}
+      if(path==='/api/automation/tick'){access.require(req,['admin']);return json(202,kickCalendars({generate:false}))}
       if(path==='/api/creative/correct'){const d=await body(req);const recovery=await creative.correct(d.id,d.revision,d.content,actor.username);const result=await creative.create(recovery.input,recovery.key,actor.username);await versions.save(result.kind,result.script,actor.username);return json(200,{name:result.script.nombre,kind:result.kind})}
       if(path==='/api/voice-reviews/accept'){const d=await body(req);const out=await acceptVoiceReview(root,d.key,d,actor.username);await access.audit(actor.username,'voice_review_accepted',{key:d.key});return json(200,out)}
       if(path==='/api/voice/takes'){const d=await body(req);if(typeof d.text!=='string'||!d.text.trim()||d.text.length>500)throw problem(422,'Texto inválido');return json(200,{takes:await voiceTakes(d.text,await voiceProfile(d.profile||'n8n'))})}
@@ -226,7 +249,7 @@ const server=createServer(async(req,res)=>{
       if(path==='/api/marketing/cancel-delivery'){access.require(req,['admin']);return json(200,await marketing.cancelDelivery(await body(req),actor.username))}
       if(path==='/api/marketing/reconcile-delivery'){access.require(req,['admin']);return json(200,await marketing.reconcileDelivery(await body(req),actor.username))}
       if(path==='/api/budget/reconcile'){access.require(req,['admin']);const d=await body(req);return json(200,await creative.budget.reconcile(d.id,d.actual_usd,d.receipt,actor.username))}
-      if(path==='/api/marketing/releases'){access.require(req,['admin']);return json(200,await automation.approvePublication(await body(req),actor.username))}
+      if(path==='/api/marketing/releases'){access.require(req,['admin']);const d=await body(req),p=marketing.data.pieces.find(p=>p.id===d.piece_id);return json(200,await (p?.automation_slot?.startsWith('gcode-software:')?software:automation).approvePublication(d,actor.username))}
       if(path==='/api/marketing/publications/import'){access.require(req,['admin']);return json(200,await marketing.importPublication(await body(req),actor.username,store))}
       if(path==='/api/marketing/schedule'){access.require(req,['admin']);return json(200,await marketing.schedule(await body(req),actor.username,store))}
       if(path==='/api/marketing/metrics')return json(200,await marketing.addMetrics(await body(req),actor.username))
@@ -270,5 +293,7 @@ const server=createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)json(e.status||(e.code==='ENOENT'?404:400),{error:e.message});else res.destroy()}
 })
 server.listen(port,process.env.STUDIO_BIND_HOST||'127.0.0.1',()=>console.log(`Centro multimedia: http://127.0.0.1:${port}/centro.html\nEditor: http://127.0.0.1:${port}\nAPI v1 habilitada; clave guardada en .studio-state/api-token (no se muestra).`))
-async function shutdown(){server.close();await automation.running;await imageLines.serial;await imageLines.running;await dgii.serial;await ads.serial;await store.stop();process.exit(0)}
+async function shutdown(){server.close();await automation.running;await software.running;await imageLines.serial;await imageLines.running;await dgii.serial;await ads.serial;await store.stop();process.exit(0)}
 process.once('SIGTERM',shutdown);process.once('SIGINT',shutdown)
+
+import {executive,commercial} from './executive.mjs'

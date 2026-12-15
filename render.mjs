@@ -9,6 +9,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 const run=promisify(execFile)
 import { spawn } from 'node:child_process'
+import { once } from 'node:events'
 import { copyFileSync, mkdirSync, rmSync, writeFileSync, readFileSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { validar } from './validar.mjs'
@@ -122,7 +123,9 @@ if (fotos) {
       const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-threads','1','-preset',PREVIEW?'ultrafast':'veryfast','-crf','18','-pix_fmt','yuv420p','-r',String(FPS),temp],{stdio:['pipe','inherit','inherit']});
       const done=new Promise((resolve,reject)=>{ff.on('error',reject);ff.on('close',code=>code===0?resolve():reject(Error('Falló la codificación de la escena')))});
       done.catch(()=>{});ff.stdin.on('error',()=>{});
-      for(let f=0;f<frames;f++){if(!ff.stdin.write(await frame(start+f/FPS)))await new Promise((resolve,reject)=>{ff.stdin.once('drain',resolve);ff.stdin.once('error',reject)})}
+      for(let f=0;f<frames;f++){
+        if(!ff.stdin.write(await frame(start+f/FPS))) await once(ff.stdin,'drain')
+      }
       ff.stdin.end();await done;segment=join(cacheDir,key+'.mp4');renameSync(temp,segment);
       writeFileSync(join(cacheDir,key+'.json'),JSON.stringify({frames,at:new Date().toISOString()}));cacheStats.rendered++;
     }
