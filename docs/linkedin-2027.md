@@ -20,3 +20,7 @@ Una página candidata debe pertenecer a la organización esperada, tener enlace 
 ## Pruebas
 
 Ejecutar node --test linkedin.test.mjs, npm test y npm run test:editorial en una copia aislada. La generación gráfica requiere los recursos de marca y las fuentes Inter de Studio. Los fixtures de evaluación editorial usan el proveedor local. Ninguna de las pruebas necesita publicar.
+
+## Cuenta independiente de LinkedIn
+
+La organización anterior conserva Facebook y TikTok. El canal de la cuenta separada se comprueba mediante linkedin-buffer.mjs. La consulta utiliza el identificador exacto de Buffer, el nombre GCODE, la red y el enlace de empresa. La clave dedicada se suministra como archivo privado de solo lectura en /run/secrets/studio-linkedin. No se expone al navegador. Sin clave propia se muestra el último diagnóstico local. El administrador puede solicitar la comprobación desde LinkedIn → Conexiones y capacidades. La consulta se conserva una hora, o un minuto al pulsar Verificar conexión. Los envíos permanecen apagados.

@@ -18,7 +18,7 @@ export async function mount(panel,request,esc){
   panel.innerHTML=`<link rel="stylesheet" href="/linkedin.css"><div class="li-shell"><div class="li-head"><div><small>GCODE　 /　 LINKEDIN EMPRESARIAL</small><h2>Calendario 2027</h2><p>${data.rows.length} piezas · Santo Domingo (UTC−4) · Solo página GCODE</p></div>
   <div><strong>Envíos desactivados</strong><br>Cola local ${data.paused?'en pausa':'habilitada'} ${admin?btn(data.paused?'resume':'pauseAll',data.paused?'Habilitar cola local':'Pausar cola'):''}</div></div>
   <details><summary>Conexiones y capacidades · ${esc(data.buffer.status)}</summary>
-  <p>Cuenta prevista <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/gcoderd/">GCODE · 146541963</a>. Última consulta de Buffer: ${esc(data.buffer.checked||'pendiente')}. <a href="https://publish.buffer.com/channels" target="_blank" rel="noopener">Administrar canales</a></p>
+  <p>Cuenta prevista <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/gcoderd/">GCODE · 146541963</a>. Última consulta de Buffer: ${esc(data.buffer.checked||'pendiente')}. <a href="https://publish.buffer.com/channels" target="_blank" rel="noopener">Administrar canales</a></p>${admin?btn('verify','Verificar conexión'):''}
   <p>Studio genera y exporta. La cola es interna. Ningún registro equivale a una programación aceptada por LinkedIn.</p>
   <div class="li-scroll"><table><thead><tr><th>Formato</th><th>Studio · creación y vista</th><th>Buffer · envío / agenda</th><th>API directa · envío / agenda</th><th>Estado / cancelar / métricas</th></tr></thead><tbody>${['Texto','Imagen','PDF','Vídeo','Enlace','Encuesta'].map(f=>`<tr><td>${f}</td><td>${f==='Vídeo'?'Guion y miniatura · dos simulaciones en enero':f==='Encuesta'?'No disponible':'Local'}</td><td>${f==='Encuesta'?'No disponible':'Por verificar'}</td><td>Sin conexión</td><td>Sin datos</td></tr>`).join('')}</tbody></table></div>
   <p>Seguimiento a 7 y 28 días pendiente de publicaciones confirmadas. Feriados orientativos según <a href="https://date.nager.at/api/v3/PublicHolidays/2027/DO">Nager.Date</a>. Verifica traslados antes de programar.</p></details>
@@ -65,6 +65,11 @@ export async function mount(panel,request,esc){
   const {open:id,li:action}=b.dataset
   if(id)return open(find(id))
   if(action==='close'){if(!dirty||confirm('¿Descartar los cambios?'))panel.querySelector('dialog').close();return}
+  if(action==='verify'){
+   b.disabled=true
+   try{const check=await request(url+'/verify',{});data=await get();view();alert(check.status)}catch(error){alert(error.message)}finally{b.disabled=false}
+   return
+  }
   if(action==='reset'){filter={};view();return}
   if(action==='copy')return navigator.clipboard.writeText(panel.querySelector('[name=text]').value)
   if(!action)return

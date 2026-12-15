@@ -81,3 +81,16 @@ test('calendario anual, borradores, exportación y arte de cada mes',async()=>{
  const zip=await exportFiles('.',rows.slice(0,13),'zip')
  assert.ok(zip.includes('documento.pdf')&&zip.includes('simulacion.mp4')&&zip.includes('subtitulos.srt')&&zip.includes('guion.txt')&&zip.includes('imagen.png'))
 })
+import {verifyBuffer,channelId} from './linkedin-buffer.mjs'
+test('LinkedIn · verificación de un canal único sin publicar ni revelar secretos',async()=>{
+ const run=patch=>verifyBuffer('fixture',async(url,options)=>{
+  const payload=JSON.parse(options.body)
+  assert.match(payload.query,/^query/);assert.equal(payload.variables.input.id,channelId)
+  return {ok:true,json:async()=>({data:{channel:{id:channelId,name:'GCODE',service:'linkedin',externalLink:'https://www.linkedin.com/company/gcoderd/',isDisconnected:false,isLocked:false,isQueuePaused:false,...patch}}})}
+ })
+ assert.equal((await run({})).connected,true)
+ for(const patch of [{service:'facebook'},{externalLink:'https://linkedin.com/in/gcoderd'},{isDisconnected:true},{id:'otro'},{isLocked:true}])assert.equal((await run(patch)).connected,false)
+ assert.equal((await run({})).enabled,false)
+ const error=await verifyBuffer('fixture',async()=>{throw Error('fixture')})
+ assert.ok(!JSON.stringify(error).includes('fixture'))
+})

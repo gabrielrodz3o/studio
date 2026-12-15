@@ -1,12 +1,18 @@
+import {connection} from './linkedin-buffer.mjs'
 import {LinkedIn,demo} from './linkedin.mjs'
 import {artwork,exportFiles} from './linkedin-export.mjs'
 import {readFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 export function linkedinRoutes(root,weekly){
+ const checkBuffer=connection()
  let db,busy=false
  return async function handle({req,res,url,body,json,actor,access}){
   db??=new LinkedIn(root)
   const path=url.pathname.slice('/api/linkedin'.length),q=url.searchParams
+  if(req.method==='POST'&&path==='/verify'){
+   access.sameOrigin(req);access.require(req,['admin'])
+   return json(200,await checkBuffer(true)??{connected:false,status:'Sin clave de LinkedIn en Studio'})
+  }
   if(req.method==='POST'&&!path){
    access.sameOrigin(req);access.require(req,['admin','editor'])
    const input=await body(req)
@@ -20,8 +26,8 @@ export function linkedinRoutes(root,weekly){
   if(req.method!=='GET')return json(405,{error:'Método no admitido'})
   if(!path){
    const file=join(root,'.studio-state/linkedin/buffer.json')
-   const check=existsSync(file)?JSON.parse(readFileSync(file)):{}
-   return json(200,{...db.snapshot(weekly()),role:actor.role,buffer:{checked:check.checked,status:check.status||'Sin verificar'}})
+   const check=await checkBuffer()??(existsSync(file)?JSON.parse(readFileSync(file)):{})
+   return json(200,{...db.snapshot(weekly()),role:actor.role,connected:check.connected===true,buffer:{checked:check.checked,status:check.status||'Sin verificar'}})
   }
   const send=(mime,b,filename)=>{
    res.writeHead(200,{'Content-Type':mime,'Cache-Control':'private, no-store','Content-Security-Policy':"default-src 'none'",...(filename?{'Content-Disposition':'attachment; filename="'+filename+'"'}:{})})
