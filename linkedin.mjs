@@ -91,7 +91,7 @@ export class LinkedIn{
    }
   }else{
    fail(x&&x.version===version,'La pieza cambió. Actualiza antes de continuar.',409)
-   fail(!x.remoteId,'Comprueba la cancelación remota antes de continuar')
+   fail(!x.attempt&&!x.remoteId,'Comprueba la cancelación remota antes de continuar')
    const was=x.status
    if(input.expectedStatus)fail(was===input.expectedStatus,'El estado cambió. Actualiza la vista.',409)
    if(action==='duplicate'){
@@ -141,9 +141,21 @@ export class LinkedIn{
    }else fail(false,'Acción no admitida')
   }
   state.audit.push({id:x?.id,action,by:actor.username,at:now.toISOString(),version:x?.version})
+  this.persist(state)
+  return {ok:true,id:x?.id}
+ }
+ remote(x,patch,actor){
+  const state=structuredClone(this.state)
+  const row=state.rows.find(t=>t.id===x.id)
+  fail(row&&row.version===x.version,'Actualiza la pieza antes de enviar',409)
+  Object.assign(row,patch)
+  state.audit.push({id:x.id,action:row.status,by:actor.username,at:new Date().toISOString(),version:row.version})
+  this.persist(state)
+  return {ok:true,id:x.id,status:row.status}
+ }
+ persist(state){
   mkdirSync(this.dir,{recursive:true})
   writeFileSync(this.file+'.tmp',JSON.stringify(state),{mode:0o600});renameSync(this.file+'.tmp',this.file)
   this.state=state
-  return {ok:true,id:x?.id}
  }
 }

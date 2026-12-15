@@ -16,11 +16,11 @@ export async function mount(panel,request,esc){
   const rows=data.rows.filter(x=>(mode==='Semana'?x.rd>=start&&x.rd<end:mode==='Lista'||x.rd.startsWith(month))&&Object.entries(filter).every(([k,v])=>!v||x[k]===v)).sort((a,b)=>a.rd.localeCompare(b.rd))
   const filters=Object.entries({audience:'Público',product:'Producto',format:'Formato',objective:'Objetivo',status:'Estado',owner:'Responsable'}).map(([k,label])=>choose('li-'+k,label,['',...new Set(data.rows.map(x=>x[k]))],filter[k])).join('')
   panel.innerHTML=`<link rel="stylesheet" href="/linkedin.css"><div class="li-shell"><div class="li-head"><div><small>GCODE　 /　 LINKEDIN EMPRESARIAL</small><h2>Calendario 2027</h2><p>${data.rows.length} piezas · Santo Domingo (UTC−4) · Solo página GCODE</p></div>
-  <div><strong>Envíos desactivados</strong><br>Cola local ${data.paused?'en pausa':'habilitada'} ${admin?btn(data.paused?'resume':'pauseAll',data.paused?'Habilitar cola local':'Pausar cola'):''}</div></div>
+  <div><strong>${data.writes?'Buffer habilitado':'Envíos desactivados'}</strong><br>Cola local ${data.paused?'en pausa':'habilitada'} ${admin?btn(data.paused?'resume':'pauseAll',data.paused?'Habilitar cola local':'Pausar cola'):''}</div></div>
   <details><summary>Conexiones y capacidades · ${esc(data.buffer.status)}</summary>
   <p>Cuenta prevista <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/gcoderd/">GCODE · 146541963</a>. Última consulta de Buffer: ${esc(data.buffer.checked||'pendiente')}. <a href="https://publish.buffer.com/channels" target="_blank" rel="noopener">Administrar canales</a></p>${admin?btn('verify','Verificar conexión'):''}
-  <p>Studio genera y exporta. La cola es interna. Ningún registro equivale a una programación aceptada por LinkedIn.</p>
-  <div class="li-scroll"><table><thead><tr><th>Formato</th><th>Studio · creación y vista</th><th>Buffer · envío / agenda</th><th>API directa · envío / agenda</th><th>Estado / cancelar / métricas</th></tr></thead><tbody>${['Texto','Imagen','PDF','Vídeo','Enlace','Encuesta'].map(f=>`<tr><td>${f}</td><td>${f==='Vídeo'?'Guion y miniatura · dos simulaciones en enero':f==='Encuesta'?'No disponible':'Local'}</td><td>${f==='Encuesta'?'No disponible':'Por verificar'}</td><td>Sin conexión</td><td>Sin datos</td></tr>`).join('')}</tbody></table></div>
+  <p>Solo un administrador puede enviar una pieza aprobada. Activar la cola permite usar los botones de envío. Pausarla no cancela lo que ya está programado en Buffer.</p>
+  <div class="li-scroll"><table><thead><tr><th>Formato</th><th>Studio · creación y vista</th><th>Buffer · envío / agenda</th><th>API directa · envío / agenda</th><th>Estado / cancelar / métricas</th></tr></thead><tbody>${['Texto','Imagen','PDF','Vídeo','Enlace','Encuesta'].map(f=>`<tr><td>${f}</td><td>${f==='Vídeo'?'Guion y miniatura · dos simulaciones en enero':f==='Encuesta'?'No disponible':'Local'}</td><td>${f==='Encuesta'?'No disponible':data.writes?'Habilitado con aprobación':'Por verificar'}</td><td>Sin conexión</td><td>Sin datos</td></tr>`).join('')}</tbody></table></div>
   <p>Seguimiento a 7 y 28 días pendiente de publicaciones confirmadas. Feriados orientativos según <a href="https://date.nager.at/api/v3/PublicHolidays/2027/DO">Nager.Date</a>. Verifica traslados antes de programar.</p></details>
   <details><summary>LinkedIn · Borradores para revisión (${data.drafts.length})</summary>${data.drafts.map(t=>`<p class="li-copy">${esc(t)}</p>`).join('<hr>')}</details>
   <div class="li-tools">${choose('view','Vista',['Mes','Semana','Lista'],mode)}
@@ -45,7 +45,7 @@ export async function mount(panel,request,esc){
   <div class="li-fields">${field('title','Tema')}${field('rd','Fecha y hora RD','datetime-local')}${field('owner','Responsable')}${field('audience','Público')}${field('objective','Objetivo')}
   <label>Formato<select name="format">${['texto','imagen','pdf','video','enlace'].map(v=>opt(v,v,x.format)).join('')}</select></label>
   ${area('text','Texto · '+[...x.text].length+' / 3000',x.text)}${area('lines','Una sección por línea · título | detalle',x.lines.join('\n'))}${area('alt','Descripción accesible',x.alt)}${field('source','Fuente y fecha')}
-  ${edit?`<div class="li-tools">${btn('save','Guardar cambios')}${btn('duplicate','Duplicar')}${btn('rewrite','Regenerar texto')}${x.lines.length?btn('design','Cambiar diseño'):''}${x.status==='borrador'?btn('review','Enviar a revisión'):''}${admin&&x.status==='revisión'?btn('approve','Aprobar'):''}${admin&&x.status==='aprobado'&&!data.paused?btn('queue','En cola local'):''}${btn('pause','Pausar')}${admin?btn('cancel','Cancelar pieza'):''}</div>`:''}</div></div>`
+  ${x.attempt||x.remoteId?`<p>${esc(x.status)} · ${esc(x.remoteId||'Comprueba en Buffer antes de reintentar')}</p>${x.remoteId&&admin?btn('syncRemote','Consultar estado en Buffer'):''}`:edit?`<div class="li-tools">${btn('save','Guardar cambios')}${btn('duplicate','Duplicar')}${btn('rewrite','Regenerar texto')}${x.lines.length?btn('design','Cambiar diseño'):''}${x.status==='borrador'?btn('review','Enviar a revisión'):''}${admin&&x.status==='revisión'?btn('approve','Aprobar'):''}${admin&&x.status==='aprobado'&&!data.paused?btn('queue','En cola local'):''}${admin&&data.writes&&!data.paused&&['aprobado','en cola local'].includes(x.status)&&(x.format!=='video'||x.demo)?btn('publishNow','Publicar ahora')+btn('scheduleRemote','Programar en Buffer'):''}${btn('pause','Pausar')}${admin?btn('cancel','Cancelar pieza'):''}</div>`:''}</div></div>`
   d.oninput=()=>dirty=true
   d.oncancel=e=>{if(dirty&&!confirm('¿Descartar cambios sin guardar?'))e.preventDefault()}
   d.showModal()
@@ -77,6 +77,11 @@ export async function mount(panel,request,esc){
   if(single&&dirty&&action!=='save')return alert('Guarda los cambios antes de continuar.')
   if(['rewrite','cancel','batch'].includes(action)&&!confirm(action==='batch'?'¿Preparar solo las ideas pendientes del mes?':'¿Confirmas esta acción?'))return
   const body={action,month,confirm:true}
+  if(['publishNow','scheduleRemote'].includes(action)){
+   const when=action==='publishNow'?'ahora':'el '+current.rd.replace('T',' ')+' (RD)'
+   if(!confirm('¿Enviar «'+current.title+'» a la página empresarial GCODE de LinkedIn '+when+'?'))return
+   body.hash=current.approval?.hash
+  }
   if(single)Object.assign(body,{id:current.id,version:current.version,expectedStatus:current.status})
   if(action==='save'){
    body.values=Object.fromEntries([...panel.querySelectorAll('dialog [name]')].map(i=>[i.name,i.value]))

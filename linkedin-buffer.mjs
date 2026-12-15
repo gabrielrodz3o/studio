@@ -6,7 +6,7 @@ export async function verifyBuffer(key,request=fetch){
  const finish=status=>({...result,status})
  if(!key)return finish('Sin clave de LinkedIn en Studio')
  try{
-  const query='query($input:ChannelInput!){channel(input:$input){id name service externalLink isDisconnected isLocked isQueuePaused}}'
+  const query='query($input:ChannelInput!){channel(input:$input){id name service organizationId externalLink isDisconnected isLocked isQueuePaused}}'
   const response=await request('https://api.buffer.com',{method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
    headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({query,variables:{input:{id:channelId}}})})
   if(response.status===429)return finish('Límite temporal de Buffer')
@@ -18,6 +18,8 @@ export async function verifyBuffer(key,request=fetch){
   const verifiedHandle=name==='GCODERD'&&/^https:\/\/(www\.)?linkedin\.com\/company\/146541963\/?$/i.test(c.externalLink||'')
   if(c.id!==channelId||c.service!=='linkedin'||(name!=='GCODE'&&!verifiedHandle)||!/^https:\/\/(www\.)?linkedin\.com\/company\/(gcoderd|146541963)\/?$/i.test(c.externalLink||''))return finish('Destino distinto de GCODE · bloqueado')
   if(c.isDisconnected!==false||c.isLocked!==false)return finish('Reconectar la página en Buffer')
+  result.organizationId=c.organizationId
+  result.queuePaused=c.isQueuePaused!==false
   result.connected=true
   return finish(c.isQueuePaused?'GCODE conectada · Buffer en pausa':'GCODE conectada · LinkedIn Page')
  }catch{return finish('Error al verificar la página de GCODE')}

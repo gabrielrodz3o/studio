@@ -61,7 +61,7 @@ export function artwork(root,x,n=0){
  return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350">'+body+'</svg>'
 }
 // PDF 1.4, one full-bleed JPEG per page. The accompanying text file is the transcript.
-function document(images){
+export function document(images){
  const parts=['%PDF-1.4\n'],offsets=[0]
  function add(value){const i=offsets.length;offsets.push(parts.reduce((a,b)=>a+B(b).length,0));parts.push(i+' 0 obj\n',value,'\nendobj\n')}
  add('<< /Type /Catalog /Pages 2 0 R >>')

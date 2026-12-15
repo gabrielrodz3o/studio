@@ -97,3 +97,51 @@ test('LinkedIn · verificación de un canal único sin publicar ni revelar secre
  const error=await verifyBuffer('fixture',async()=>{throw Error('fixture')})
  assert.ok(!JSON.stringify(error).includes('fixture'))
 })
+import {sendLinkedIn} from './linkedin-send.mjs'
+test('el envío requiere aprobación, usuario administrador, cola activa y una sola petición por versión',async()=>{
+ const {db,change,root}=make()
+ const input={id:'li-2027-01-04',version:1,action:'scheduleRemote',confirm:true}
+ let count=0
+ const request=async(url,o)=>{
+  const {query,variables}=JSON.parse(o.body)
+  if(query.startsWith('query'))return Response.json({data:{channel:{id:channelId,organizationId:'org',service:'linkedin',name:'GCODE',externalLink:'https://linkedin.com/company/gcoderd',isLocked:false,isDisconnected:false,isQueuePaused:false}}})
+  count++
+  assert.equal(variables.input.dueAt,'2027-01-04T13:00:00.000Z')
+  assert.equal(variables.input.mode,'customScheduled')
+  return Response.json({data:{createPost:{post:{id:'remote',channelId,channelService:'linkedin',status:'scheduled'}}}})
+ }
+ const send=(actor=admin)=>sendLinkedIn(db,root,input,actor,{key:'test',request,now:()=>now.getTime()})
+ await assert.rejects(send())
+ change('review');change('approve')
+ input.hash=db.state.rows[1].approval.hash
+ await assert.rejects(send());change('resume')
+ await assert.rejects(send({role:'editor'}))
+ const first=send()
+ await assert.rejects(send())
+ assert.equal((await first).status,'programado en Buffer')
+ assert.equal(count,1)
+ assert.equal(new LinkedIn(root).state.rows[1].remoteId,'remote')
+ assert.throws(()=>change('cancel'))
+})
+test('fallo ambiguo al enviar imagen impide un segundo envío',async t=>{
+ if(!existsSync('assets/Inter700.ttf'))return t.skip('Faltan archivos de marca')
+ const {db,root,change}=make()
+ const id='li-2027-01-08'
+ change('review',{id});change('approve',{id});change('resume')
+ const input={action:'publishNow',confirm:true,version:1,id,hash:db.state.rows[3].approval.hash}
+ let calls=0,posted
+ const request=async(url,o)=>{
+  calls++
+  if(url.includes('uploads.buffer.com'))return Response.json({id:'asset',type:'image',status:'ready'},{status:201})
+  if(JSON.parse(o.body).query.startsWith('query'))return Response.json({data:{channel:{id:channelId,name:'gcoderd',organizationId:'org',service:'linkedin',externalLink:'https://www.linkedin.com/company/146541963',isDisconnected:false,isLocked:false,isQueuePaused:false}}})
+  posted=JSON.parse(o.body).variables.input
+  throw Error('timeout')
+ }
+ const send=()=>sendLinkedIn(db,'.',input,admin,{key:'test',request})
+ assert.equal((await send()).status,'pendiente de verificación')
+ assert.equal(posted.assets[0].image.id,'asset')
+ assert.equal(posted.mode,'shareNow')
+ await assert.rejects(send())
+ assert.equal(calls,3)
+ assert.ok(new LinkedIn(root).state.rows[3].attempt)
+})
